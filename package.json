@@ -1,0 +1,48 @@
+{
+    "name": "bookstore_web",
+    "version": "1.0.0",
+    "description": "A bookstore web app",
+    "scripts": {
+        "prestart": "node generateEnvJson.js",
+        "start": "ng serve --configuration production",
+        "predev": "node generateEnvJson.js",
+        "dev": "ng serve --configuration development",
+        "prebuild": "node generateEnvJson.js",
+        "build": "ng build",
+        "watch": "ng build --watch --configuration development"
+    },
+    "private": true,
+    "dependencies": {
+        "primeng": "17.18.9",
+        "@angular-devkit/build-angular": "^18.2.3",
+        "@angular/animations": "^18.2.3",
+        "@angular/cdk": "^18.2.3",
+        "@angular/cli": "^18.2.3",
+        "@angular/common": "^18.2.3",
+        "@angular/compiler": "^18.2.3",
+        "@angular/compiler-cli": "^18.2.3",
+        "@angular/core": "^18.2.3",
+        "@angular/forms": "^18.2.3",
+        "@angular/platform-browser": "^18.2.3",
+        "@angular/platform-browser-dynamic": "^18.2.3",
+        "@angular/platform-server": "^18.2.3",
+        "@angular/router": "^18.2.3",
+        "chart.js": "4.4.2",
+        "primeflex": "^3.3.1",
+        "primeicons": "^7.0.0",
+        "quill": "2.0.2",
+        "rxjs": "~7.8.1",
+        "tslib": "^2.5.0",
+        "zone.js": "~0.14.0",
+        "@babel/helper-compilation-targets": "^7.22.15",
+        "angular-in-memory-web-api": "~0.18.0",
+        "express": "^4.18.2",
+        "express-sslify": "^1.2.0",
+        "prismjs": "1.29.0",
+        "dotenv": "^16.4.5",
+        "web-animations-js": "^2.3.2"
+    },
+    "devDependencies": {
+        "@types/crypto-js": "^4.2.2"
+    }
+}

@@ -1,0 +1,144 @@
+import { Injectable } from '@angular/core';
+import { take } from 'rxjs/operators';
+import { RequestService } from '../requests/request.service'
+import { UtilService } from '@commons/UtilService';
+import { LayoutService } from '@commons/GlobalService';
+import { BookstoreModel as model } from '@models/admins/bookstore';
+import { PaginationModel } from '@models/component';
+
+/**
+ * @author lamhung
+ *
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class BookstoreService {
+  entity: string = 'app/bookstore';
+  searchFields: string = 'status, centerInfo.keywordShort, createdByInfo.keywordShort, updatedByInfo.keywordShort, keyword';
+
+  constructor(
+    private utilService: UtilService,
+    private layoutService: LayoutService,
+    private requestService: RequestService,
+  ) { }
+
+  // ------------------ Logic Method -------------------------
+  async create(item: model) {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      return await this.requestService.create(this.entity, item).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success)
+          if (res.result)
+            return res.result;
+
+        return res.message;
+      });
+
+    } catch (ex) {
+      rs = await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
+
+  async update(item: model) {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      return await this.requestService.update(this.entity, item).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success)
+          if (res.result)
+            return res.result;
+
+        return res.message;
+      });
+
+    } catch (ex) {
+      rs = await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
+
+  async delete(item: model[]) {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      await this.requestService.delete(this.entity, item).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success) {
+          return;
+        }
+
+        rs = res.message;
+      });
+
+    } catch (ex) {
+      rs = await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
+
+  async getList(pagination: PaginationModel, searchStr: string = '') {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      await this.requestService.getList(this.entity, pagination, searchStr, this.searchFields).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success) {
+          this.utilService.setPagination(pagination, res?.pagination);
+          rs = res.result as model[];
+          return;
+        }
+
+      });
+
+    } catch (ex) {
+      await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
+
+  async getListAll(centerCode: string = '') {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      await this.requestService.getListAll(this.entity, {}, centerCode).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success) {
+          rs = res.result as model[];
+          return;
+        }
+
+      });
+
+    } catch (ex) {
+      await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
+
+  // ---------------------------------------------------------
+}

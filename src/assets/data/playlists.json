@@ -1,0 +1,11 @@
+{
+    "default": [
+        {
+            "title": "sinh_nhat_1280x720",
+            "url": "/assets/layout/videos/fahasa/tvcmoi.mp4",
+            "volume": 2,
+            "scale": 100,
+            "isConvert": false
+        }
+    ]
+}

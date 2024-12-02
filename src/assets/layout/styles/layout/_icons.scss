@@ -1,0 +1,27 @@
+.ico-require {
+    background: url("../../../../assets/layout/images/ico-require.svg") no-repeat center center;
+    background-size: contain;
+    height: $px16;
+    width: $px16;
+
+    &.white {
+        background: url("../../../../assets/layout/images/ico-require-white.svg") no-repeat center center;
+        background-size: contain;
+        margin-top: 0;
+    }
+
+}
+
+.ico-info {
+    background: url("../../../../assets/layout/images/ico-info.svg") no-repeat center center;
+    background-size: contain;
+    height: $px90;
+    width: $px90;
+}
+
+.ico-success {
+    background: url("../../../../assets/layout/images/ico-success.svg") no-repeat center center;
+    background-size: contain;
+    height: $px90;
+    width: $px90;
+}

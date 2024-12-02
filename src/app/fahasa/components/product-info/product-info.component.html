@@ -1,0 +1,70 @@
+<div class="surface-0 full-screen">
+    <div class="fhs-product-info" [ngClass]="{'hidden': isVideoPlaying}">
+        <div class="fhs-product-image">
+            <p-image class="fhs-product-image" src="{{product.image}}" (onImageError)="onImageError()" loading="lazy"
+                alt="Image"></p-image>
+        </div>
+        <div class="fhs-product-detail ">
+            <div class="fhs-product-detail-name">{{product.name}}</div>
+            <div class="fhs-product-detail-price flex align-items-center">
+                <span class="price">{{product.priceStr}}</span>
+                <div *ngIf="product.discountPercentStr">
+                    <span class="price-old">{{product.priceOldStr}}</span>
+                    <span class="price-discount-percent">{{product.discountPercentStr}}</span>
+                </div>
+            </div>
+
+            <div style="margin: 8px 0;border-top: 1px solid #4e5063;"></div>
+
+            <div class="fhs-product-detail-description bg-white">
+
+                <div class="fhs-product-detail-description-title">{{descriptionTitle}}</div>
+
+                <div class="fhs-product-detail-description-content"
+                    *ngIf="product.productDescription; else noDescription" [innerHTML]="product.productDescription">
+                </div>
+
+                <ng-template #noDescription>
+                    <div class="fhs-product-detail-description-content-exclamation">
+                        <i class="pi pi-exclamation-triangle"
+                            style="font-size: 30px; color:var(--yellow-500); padding-right: 8px;"></i>
+                        <p class="font-semibold">{{exclamationDescription}}</p>
+
+                    </div>
+                </ng-template>
+
+            </div>
+            <div class="fhs-product-detail-description-gradient" *ngIf="product.productDescription"></div>
+        </div>
+        <p-knob [(ngModel)]="videoScreenCountDownPercent" valueTemplate="{{videoScreenCountDownSecond}}s"
+            [strokeWidth]="10" [showValue]="true" [size]="40" [readonly]="true" />
+    </div>
+    <div class="fhs-video" [ngClass]="{'hidden': !isVideoPlaying}">
+        <video #videoPlayer width="{{screenWidth}}" height="{{screenHeight}}" (ended)="playNextVideo()" controls="false"
+            [style.transform]="'scale(' + scaleVideo + ')'">
+            <source src="{{currentVideo}}" type="video/mp4">
+        </video>
+
+        <div class="video-display">
+            <div class="h-full flex flex-column justify-content-end align-items-center">
+                <p-knob *ngIf="(videoConvertingPercent > 0 && videoUrlGetting != '') ?? false"
+                    [(ngModel)]="videoConvertingPercent" valueTemplate="{{videoConvertingPercent}}%" [strokeWidth]="10"
+                    [showValue]="true" [size]="40" [readonly]="true" />
+
+                <div class="text-xs text-primary">
+                    {{videoPlayingIndex +1}}/{{playlist.length}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="fhs-cover"></div>
+
+<p-dialog styleClass="fhs-dialog" [(visible)]="dialog.display" header="{{dialog.title}}" [closable]="false"
+    [modal]="true" showEffect="fade" [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+    <div class="fhs-dialog-content">
+        <div class="fhs-dialog-content-notification" [innerHTML]="dialog.content"></div>
+    </div>
+    <ng-template pTemplate="footer">
+    </ng-template>
+</p-dialog>

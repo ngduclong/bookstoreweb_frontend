@@ -1,0 +1,66 @@
+/* General */
+$fontSize: 10px;
+$borderRadius: 12px;
+$transitionDuration: .2s;
+$px4: 0.28rem;
+$px6: 0.42rem;
+$px8: 0.57rem;
+$px10: 0.71rem;
+$px11: 0.78rem;
+$px12: 0.85rem;
+$px13: 0.92rem;
+$px14: 1rem;
+$px16: 1.14rem;
+$px18: 1.28rem;
+$px20: 1.42rem;
+$px22: 1.57rem;
+$px24: 1.71rem;
+$px26: 1.85rem;
+$px28: 2rem;
+$px30: 2.14rem;
+$px32: 2.28rem;
+$px34: 2.42rem;
+$px36: 2.57rem;
+$px42: 3rem;
+$px48: 3.42rem;
+$px50: 3.57rem;
+$px52: 3.71rem;
+$px54: 3.85rem;
+$px56: 4rem;
+$px72: 5.14rem;
+$px74: 5.28rem;
+$px76: 5.42rem;
+$px90: 6.42rem;
+$px105: 7.5rem;
+
+.mb-px8 {
+    margin-bottom: $px8;
+}
+
+.mb-px20 {
+    margin-bottom: $px20;
+}
+
+.mb-px24 {
+    margin-bottom: $px24;
+}
+
+.mb-px30 {
+    margin-bottom: $px30;
+}
+
+.mb-px32 {
+    margin-bottom: $px32;
+}
+
+.mb-px48 {
+    margin-bottom: $px48;
+}
+
+.mb-px56 {
+    margin-bottom: $px56;
+}
+
+.mt-px56 {
+    margin-top: $px56;
+}

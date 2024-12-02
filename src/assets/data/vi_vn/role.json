@@ -1,0 +1,11 @@
+{
+    "Role": "Role",
+    "Role Management": "Quản lý Thông Tin Role",
+    "Role Infomation": "Thông Tin Role",
+    "Role Name": "Tên Role",
+    "Role isClientGroupEditer": "Điều Chỉnh Nhóm Thiết Bị",
+    "Role isClientEditer": "Điều Chỉnh Thiết Bị",
+    "Role isVideoEditer": "Điều Chỉnh Video",
+    "Press Role name": "Nhập tên role",
+    "Choose role": "Chọn Role"
+}

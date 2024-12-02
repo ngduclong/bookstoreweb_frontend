@@ -1,0 +1,17 @@
+{
+    "Client": "Thiết Bị",
+    "Client Management": "Quản Lý Thông Tin Thiết Bị",
+    "Client Infomation": "Thông Tin Thiết Bị",
+    "Client Name": "Tên Thiết Bị",
+    "Client Code": "Mã Thiết Bị",
+    "Client Serial": "Mã CCDC",
+    "Client Volume": "Volume",
+    "Client Info": "Thông Tin Thiết Bị",
+    "Client Enviroment": "Biến môi trường",
+    "Press client name": "Nhập tên thiết bị",
+    "Press client code": "Nhập mã thiết bị",
+    "Press client serial": "Nhập mã CCDC",
+    "Press client volume": "Nhập volume",
+    "Press client enviroment": "Nhập biến môi trường",
+    "Choose client": "Chọn thiết bị"
+}

@@ -1,0 +1,27 @@
+{
+    "Video": "Video",
+    "Video Management": "Quản lý Thông Tin Video",
+    "Video Infomation": "Thông Tin Video",
+
+    "Video Name": "Tên Video",
+    "Video Url": "Url Video",
+    "Video Description": "Ghi chú",
+    "Video ExpiredDate": "Thời Hạn",
+    "Video Priority": "Ưu Tiên",
+    "Video Scale": "Scale",
+    "Video Playlist": "Playlist Video",
+    "Video Clients": "Thiết Bị",
+    "Video Client Group": "Nhóm Thiết Bị",
+
+    "Press video name": "Nhập tên video",
+    "Press video url": "Nhập url video",
+    "Press video description": "Nhập ghi chú",
+    "Press video expiredDate": "Nhập thời hạn video",
+    "Press video priority": "Nhập mức độ ưu tiên",
+    "Press video scale": "Nhập tham số scale",
+    "Press client name": "Nhập tên thiết bị",
+    "Press client group name": "Nhập tên nhóm thiết bị",
+
+    "Choose client": "Chọn thiết bị",
+    "Choose group client": "Chọn nhóm thiết bị"
+}

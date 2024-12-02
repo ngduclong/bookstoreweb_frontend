@@ -1,0 +1,31 @@
+<div class="surface-0 full-screen flex justify-content-start">
+
+    <div class="w-full h-full flex flex-column p-5" style="max-width:750px">
+        <div class=" flex justify-content-center align-items-center flex-0 pb-5">
+            <img src="{{layoutService.logoUrl}}" alt="fahasa logo" style="width:300px; max-width:60vw;">
+        </div>
+
+        <div class="flex-1">
+            <div class="col-12 flex-1" *ngIf="!contentLoaded">
+                <div class="card border-none p-0">
+                    <div class="flex align-items-center formgrid justify-content-center">
+                        <div class="col-12 fhs-form pl-3 pr-3">
+                            <p-skeleton height="2.8rem" class="col-12"></p-skeleton>
+                            <p-skeleton height="2.8rem" class="col-12"></p-skeleton>
+                            <p-skeleton height="2.8rem" class="col-12"></p-skeleton>
+                            <p-skeleton height="2.8rem" class="col-12"></p-skeleton>
+                            <p-skeleton height="2.8rem" class="col-12"></p-skeleton>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-full flex flex-column" *ngIf="contentLoaded">
+                <p-listbox [options]="bookstores" optionLabel="label" [filter]="true" filterBy="filter"
+                    (onChange)="onChangeBookstore($event)"
+                    [listStyle]="{'max-height': 'calc(100vh - 16.75rem)'}"></p-listbox>
+            </div>
+        </div>
+    </div>
+
+</div>

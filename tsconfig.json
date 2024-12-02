@@ -1,0 +1,61 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./",
+        "outDir": "./dist/out-tsc",
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "esModuleInterop": true,
+        "sourceMap": true,
+        "declaration": false,
+        "experimentalDecorators": true,
+        "moduleResolution": "node",
+        "importHelpers": true,
+        "target": "ES2022",
+        "module": "ES2022",
+        "useDefineForClassFields": false,
+        "lib": [
+            "ES2022",
+            "dom"
+        ],
+        "downlevelIteration": true,
+        "resolveJsonModule": true,
+        "paths": {
+            "@commons/*": [
+                "src/app/fahasa/commons/*"
+            ],
+            "@components/*": [
+                "src/app/fahasa/components/*"
+            ],
+            "@ui/*": [
+                "src/app/fahasa/components/ui/*"
+            ],
+            "@models/*": [
+                "src/app/fahasa/models/*"
+            ],
+            "@services/*": [
+                "src/app/fahasa/services/*"
+            ],
+            "@layout/*": [
+                "src/app/layout/*"
+            ],
+            "@data/*": [
+                "src/assets/data/*"
+            ],
+            "@env/*": [
+                "src/environments/*"
+            ]
+        },
+        "removeComments": true
+    },
+    "angularCompilerOptions": {
+        "enableI18nLegacyMessageIdFormat": false,
+        "strictInjectionParameters": true,
+        "strictInputAccessModifiers": true,
+        "strictTemplates": true
+    }
+}
