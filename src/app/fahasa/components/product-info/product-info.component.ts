@@ -46,6 +46,8 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
     bsCode: string = store.EMPTY;
     clientCode: string = store.CODE_DEFAULT;
 
+    barcodeTitle = '';
+    detailTitle = '';
     descriptionTitle = '';
     exclamationDescription = '';
 
@@ -155,6 +157,8 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
 
         this.exclamationDescription = await this.languageService.translate("Product information is being updated");
         this.descriptionTitle = await this.languageService.translate("Product description");
+        this.detailTitle = await this.languageService.translate("Product detail");
+        this.barcodeTitle = await this.languageService.translate("Product code");
         this.btnDialogConfirm.label = await this.languageService.translate("Ok");
 
         window.addEventListener('keydown', this.keydownHandler);

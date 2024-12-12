@@ -264,6 +264,39 @@ p-dropdown {
             }
         }
 
+        .fhs-product-detail-info{
+            .fhs-product-detail-info-title{
+                padding-top: $px12;
+                font-size: $px22;
+                font-weight: 700;
+            }
+
+            .fhs-product-detail-info-content {
+                padding: $px8 0 $px8 $px22;
+
+                .data-table {
+                    white-space: nowrap;
+                    text-align: left;
+                    vertical-align: baseline;
+                    width: 100%;
+                    border: none;
+                    font-size: $px18;
+                    
+                    th {
+                        min-width: 22%;
+                        padding: $px4;
+                        font-weight: normal;
+                        color: #777;
+                    }
+
+                    td {
+                        font-weight: normal;
+                        padding: $px4;
+                    }
+                }
+            }
+        }
+
         .fhs-product-detail-description {
             flex-grow: 1;
             overflow-y: hidden;
