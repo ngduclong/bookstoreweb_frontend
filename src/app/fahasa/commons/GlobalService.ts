@@ -38,6 +38,7 @@ export const store = {
     BEEP_VOLUME_DEFAULT: 50,
 
     TIME_TO_CLOSE_POPUP: environment.timeToClosePopup || 5,
+    TIME_TO_CLOSE_SEARCH_BOX: environment.timeToCloseSearchBox || 10,
     TIME_SLIENT_TO_PLAY_CLIP: environment.timeSlientToPlayClip || 30,
     RELOAD_PLAYLIST_TIME: environment.reloadPlayListTime || 60,
     MAX_TRY_NEXT_PLAY: 5,

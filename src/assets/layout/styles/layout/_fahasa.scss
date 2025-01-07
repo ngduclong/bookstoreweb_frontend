@@ -146,6 +146,10 @@ app-root {
     &.fhs-dialog-large{
         max-width: 1000px;
     }
+
+    &.fhs-dialog-small{
+        max-width: 450px;
+    }
 }
 
 p-dropdown {
@@ -198,14 +202,23 @@ p-dropdown {
     gap: $px16;
 
     .fhs-product-image {
+        width: 50%;
         height: 100%;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         position: sticky;
 
+        p-image{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+        }
+        
         .p-image {
-            padding: 3rem 1rem;
+            padding: $px24 1rem;
 
             img {
                 width: 100%;
@@ -298,6 +311,8 @@ p-dropdown {
         }
 
         .fhs-product-detail-description {
+            display: flex;
+            flex-direction: column;
             flex-grow: 1;
             overflow-y: hidden;
 
@@ -305,11 +320,13 @@ p-dropdown {
                 padding-top: $px12;
                 font-size: $px22;
                 font-weight: 700;
+                flex-grow: 0;
             }
 
             .fhs-product-detail-description-content {
-                padding: $px16 0 $px16 $px8;
-                overflow: hidden;
+                margin: $px16 0 $px16 $px8;
+                overflow: auto;
+                flex-grow: 1;
 
                 p {
                     font-size: $px20;
@@ -337,11 +354,28 @@ p-dropdown {
 
     p-knob {
         position: absolute;
-        top: $px4;
-        right: $px4;
-        width: 40px;
-        height: 40px;
+        top: $px24;
+        right: $px24;
+        width: $px40;
+        height: $px40;
+        transform: translate(50%, -50%);
         opacity: 0.6;
+    }
+
+    .knob-overlay {
+        position: absolute;
+        top: $px25;
+        right: $px24;
+        width: $px16;
+        height: $px16;
+        transform: translate(50%, -50%);
+        opacity: 0.6;   
+        
+        i {
+            text-align: center;
+            font-size: $px16;
+            font-weight: 500;
+        }
     }
 }
 
@@ -472,6 +506,49 @@ p-table {
     }
 }
 
+.virtual-keyboard {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: $px11;
+
+    .virtual-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: $px11;
+
+        .p-button {
+            margin: 0;
+            font-size: 3rem;
+            width: 5rem;
+            height: 5rem;
+
+            .pi {
+                font-size: 1.5rem;
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+.fhs_scrollbar::-webkit-scrollbar {
+    width: $px12;
+}
+.fhs_scrollbar::-webkit-scrollbar-track {
+    background-color:rgba(0, 0, 0, 0);;
+}
+.fhs_scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    background-clip: padding-box;
+    border-radius: $px8;
+    border: solid rgba(0, 0, 0, 0);
+    border-width: $px2 $px3 $px2 $px3;
+}
+.fhs_scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 991px) {
     .title-page {
         font-size: $px32;
@@ -596,6 +673,8 @@ p-table {
         flex-direction: column;
 
         .fhs-product-image {
+            width: 100%;
+
             .p-image {
                 padding: 1rem;
 

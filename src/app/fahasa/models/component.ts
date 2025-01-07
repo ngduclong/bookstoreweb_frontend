@@ -71,6 +71,7 @@ export interface CheckboxModel {
 }
 
 export interface DialogModel {
+    name?: string | '';
     title?: string | '';
     icon?: string | '';
     content?: string | '';

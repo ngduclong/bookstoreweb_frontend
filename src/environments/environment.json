@@ -12,6 +12,7 @@
   "proxyApiFhubAdvUrl": "/advertised",
   "getIpAddressUrl": "https://jsonip.com",
   "timeToClosePopup": 5,
+  "timeToCloseSearchBox": 10,
   "timeSlientToPlayClip": 30,
   "reloadPlayListTime": 60
 }

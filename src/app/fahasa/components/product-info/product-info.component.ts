@@ -8,7 +8,8 @@ import { ProductService } from '@services/product.service';
 import { UtilService } from '@commons/UtilService';
 import { BookstoreService } from '@services/bookstore.service';
 import { ProductModel } from '@models/product';
-import { ButtonModel, DialogModel } from '@models/component';
+import { InputModel, ButtonModel, DialogModel } from '@models/component';
+import { InputFType, severityButtonType } from '@models/enum';
 import { interval } from 'rxjs';
 import { VideoModel } from '@models/admins/video';
 
@@ -50,23 +51,34 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
     detailTitle = '';
     descriptionTitle = '';
     exclamationDescription = '';
+    isHideExclamation = false;
 
-    dialog: DialogModel = { display: false, content: '', link: '', link_label: '', link_title: '' };
+    dialog: DialogModel = { name: 'Notification', display: false, content: '', link: '', link_label: '', link_title: '' };
+    dialogSearch: DialogModel = { name: 'Search', display: false, content: '', link: '', link_label: '', link_title: '' };
     btnDialogConfirm: ButtonModel = {};
 
     isLoadingProduct: boolean = false;
     product: ProductModel = {};
     barcodeBuffer = '';
     timeCloseDialog = -1;
+    timeCloseSearchBox = -1;
+    timePercentCloseSearchBox = 0;
 
     audioBeepPath = '/assets/layout/audios/barcode-scanner.mp3';
     isDebug = !environment.production;
     isElectronClient = false;
     electronCommands: string = '';
 
+    imagePlaceHolder = '/assets/layout/images/no-image.jpg';
+
+    @ViewChild('txtSearchElement') txtSearchElement!: ElementRef;
+    btnSearch: ButtonModel = {};
+    txtSearch: InputModel = { value: '', placeholder: '' };
+    virtualKeyboard: ButtonModel = { severity: severityButtonType.Info.toString() };
+
     private keydownHandler = async (event: KeyboardEvent) => {
         if (event.key == 'Enter') {
-            await this.getProduct(this.utilService.parseBarcode(this.barcodeBuffer));
+            await this.getProduct(this.utilService.parseBarcode(this.barcodeBuffer), true);
             this.barcodeBuffer = '';
         } else {
             if (event.key.length == 1) {
@@ -86,55 +98,14 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         private route: ActivatedRoute,
         private bookstoreService: BookstoreService,
         public languageService: LanguageService,
-        private utilService: UtilService,
+        public utilService: UtilService,
         private productService: ProductService,
         private videoService: VideoService,
     ) {
         this.initComponent();
     }
 
-    async ngOnInit() {
-        this.screenWidth = window.innerWidth;
-        this.screenHeight = window.innerHeight;
-
-    }
-
-    async ngAfterViewInit() {
-        this.setMuteVideo(false);
-
-        this.loadPlaylist();
-
-        interval(1000).subscribe(() => {
-            this.eventTimeListening();
-        });
-    }
-
     // ------------------ init -------------------------
-
-    async Valid() {
-        this.bsCode = this.bookstoreService.getBookstore();
-
-        this.route.paramMap.subscribe(params => {
-            if (params.has('bsCode')) {
-                let bsCode = params.get('bsCode') || store.EMPTY;
-                if (this.utilService.parseString(bsCode)) {
-                    this.bookstoreService.setBookstore(this.utilService.parseString(bsCode));
-                    this.bsCode = this.utilService.parseString(bsCode);
-                }
-            }
-            if (params.has('clientCode')) {
-                let clientCode = params.get('clientCode') || store.EMPTY;
-                if (this.utilService.parseString(clientCode)) {
-                    this.clientCode = this.utilService.parseString(clientCode);
-                }
-            }
-        });
-
-        if (!this.bsCode) {
-            this.router.navigate(['/bsCode']);
-            return;
-        }
-    }
 
     async initComponent() {
         await this.Valid();
@@ -158,8 +129,28 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         this.exclamationDescription = await this.languageService.translate("Product information is being updated");
         this.descriptionTitle = await this.languageService.translate("Product description");
         this.detailTitle = await this.languageService.translate("Product detail");
-        this.barcodeTitle = await this.languageService.translate("Product code");
+        this.barcodeTitle = await this.languageService.translate("Product sku");
         this.btnDialogConfirm.label = await this.languageService.translate("Ok");
+
+        this.dialogSearch.title = await this.languageService.translate(`Find Product`);
+
+        this.txtSearch = {
+            id: 'txtSearch',
+            placeholder: await this.languageService.translate("Press product code"),
+            required: true,
+            error: '',
+            // value: '8935324015732',
+            value: '',
+            maxlength: 20,
+            type: InputFType.text,
+            options: [],
+        };
+
+        this.btnSearch = {
+            label: await this.languageService.translate('Find'),
+            severity: severityButtonType.Primary.toString(),
+            disabled: true,
+        };
 
         window.addEventListener('keydown', this.keydownHandler);
 
@@ -178,6 +169,179 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
     // ---------------------------------------------------------
 
     // ------------------ Event Method -------------------------
+
+    async ngOnInit() {
+        this.screenWidth = window.innerWidth;
+        this.screenHeight = window.innerHeight;
+
+    }
+
+    async ngAfterViewInit() {
+        this.setMuteVideo(false);
+
+        this.loadPlaylist();
+
+        interval(1000).subscribe(() => {
+            this.eventTimeListening();
+        });
+    }
+
+    async onChange(input: InputModel) {
+        switch (input.id) {
+            case 'txtSearch':
+                this.btnSearch.disabled = !this.txtSearch.value ? true : false;
+                this.timeCloseSearchBox = store.TIME_TO_CLOSE_SEARCH_BOX;
+                this.timePercentCloseSearchBox = 100;
+
+                this.txtSearch.error = '';
+                break;
+        }
+        input.previousValue = input.value;
+    }
+
+    onClickDialog(dialog: DialogModel, event: Event): void {
+        const target = event.target as HTMLElement;
+
+        if (target.classList.contains('p-component-overlay')) {
+            switch (dialog.name) {
+                case 'Notification':
+                    this.closeDialog();
+                    break;
+                case 'Search':
+                    this.closeSearchDialog();
+                    break;
+            }
+        }
+    }
+
+    onScroll(event: Event): void {
+        const div = event.target as HTMLElement;
+
+        if (div.scrollHeight - div.scrollTop === div.clientHeight) {
+            this.isHideExclamation = true;
+        } else {
+            this.isHideExclamation = false;
+        }
+
+        this.timeSlient = 0;
+    }
+
+    onKeyPress(key: string): void {
+        if (key === 'delete') {
+            if (this.txtSearch.value)
+                this.txtSearch.value = this.txtSearch.value.slice(0, -1);
+        } else if (this.txtSearch.value.length < (this.txtSearch.maxlength || 20)) {
+            this.txtSearch.value += key;
+        }
+
+        this.onChange(this.txtSearch);
+    }
+
+    // ------------------ Product Method -------------------------
+
+    async search() {
+        this.onChange(this.txtSearch);
+
+        if (!await this.utilService.validateInput(this.txtSearch))
+            return;
+
+        this.getProduct(this.txtSearch.value, false);
+    }
+
+    async clearSearch() {
+        this.txtSearch.value = '';
+        this.btnSearch.disabled = true;
+        this.txtSearchElement.nativeElement.focus();
+    }
+
+    async getProduct(barcode: string, isScan: boolean) {
+        this.reset();
+
+        // barcode = '9786041135000';
+
+        if (!barcode
+            || this.layoutService.isLoading
+            || this.isLoadingProduct
+            || (this.scanTimer < 1)) {
+            return;
+        }
+
+        // if (isScan) this.playBeep();
+
+        this.isLoadingProduct = true;
+        this.scanTimer = 0;
+
+        let rs: ProductModel = await this.productService.getProduct(this.utilService.parseString(barcode), this.bsCode);
+
+        if (!rs) {
+            if (isScan)
+                this.showDialog('Không tìm thấy thông tin sản phẩm, vui lòng quét lại mã vạch!');
+            else
+                this.showDialog('Không tìm thấy thông tin sản phẩm, vui lòng nhập lại mã vạch!');
+
+            this.isLoadingProduct = false;
+            return;
+        }
+
+        this.product.sku = rs.sku;
+        this.product.name = rs.name;
+        this.product.image = rs.image;
+        this.product.bookstore = rs.bookstore;
+        this.product.unit = rs.unit;
+        this.product.price = rs.price;
+        this.product.priceStr = rs.priceStr;
+        this.product.priceOldStr = rs.priceOldStr;
+        this.product.discountPercentStr = rs.discountPercentStr;
+        this.product.productPromotion = rs.productPromotion;
+        this.product.productDescription = rs.productDescription;
+
+        this.closeAllDialog();
+        this.stopVideo();
+        this.clearSearch();
+        this.isLoadingProduct = false;
+    }
+
+    onImageError() {
+        this.product.image = String(this.imagePlaceHolder);
+    }
+
+    showDialog(msg: string) {
+        this.timeCloseDialog = store.TIME_TO_CLOSE_POPUP;
+
+        let msgArray = msg.split('|');
+        this.dialog.content = msgArray[0];
+
+        if (msgArray[1]) {
+            this.dialog.link = msgArray[1];
+        }
+        this.dialog.display = true;
+    }
+
+    closeDialog() {
+        this.dialog.display = false;
+        this.dialog.content = store.EMPTY;
+    }
+
+    closeAllDialog() {
+        this.closeDialog();
+        this.closeSearchDialog();
+    }
+
+    showSearchDialog() {
+        this.timeCloseSearchBox = store.TIME_TO_CLOSE_SEARCH_BOX;
+        this.timePercentCloseSearchBox = 100;
+        this.dialogSearch.display = true;
+        this.setVideoStatus();
+    }
+
+    closeSearchDialog() {
+        this.dialogSearch.display = false;
+        this.setVideoStatus();
+    }
+
+    // ---------------------------------------------------------
+
+    // ------------------ Video Method -------------------------
 
     async loadPlaylistDefault(isReload = false) {
         if (!this.playlistDefault.length || isReload) {
@@ -211,109 +375,6 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         this.reloadTimer = 0;
     }
 
-    async getProduct(barcode: string) {
-        this.reset();
-
-        // barcode = '9786041135000';
-
-        if (!barcode
-            || this.layoutService.isLoading
-            || this.isLoadingProduct
-            || (this.scanTimer < 1)) {
-            return;
-        }
-
-
-        // if ((this.product?.sku != barcode) || this.isVideoPlaying) {
-        this.playBeep();
-        // }
-
-        this.isLoadingProduct = true;
-        this.scanTimer = 0;
-
-        let rs: ProductModel = await this.productService.getProduct(this.utilService.parseString(barcode), this.bsCode);
-
-        if (!rs) {
-            this.showDialog('Không tìm thấy thông tin sản phẩm, vui lòng quét lại mã vạch!');
-            this.isLoadingProduct = false;
-            return;
-        }
-
-        this.product.sku = rs.sku;
-        this.product.name = rs.name;
-        this.product.image = rs.image;
-        this.product.bookstore = rs.bookstore;
-        this.product.unit = rs.unit;
-        this.product.price = rs.price;
-        this.product.priceStr = rs.priceStr;
-        this.product.priceOldStr = rs.priceOldStr;
-        this.product.discountPercentStr = rs.discountPercentStr;
-        this.product.productPromotion = rs.productPromotion;
-        this.product.productDescription = rs.productDescription;
-
-        this.closeDialog();
-        this.stopVideo();
-        this.isLoadingProduct = false;
-    }
-
-    onImageError() {
-        this.product.image = '/assets/layout/images/no-image.jpg';
-    }
-
-    showDialog(msg: string) {
-        this.timeCloseDialog = store.TIME_TO_CLOSE_POPUP;
-
-        let msgArray = msg.split('|');
-        this.dialog.content = msgArray[0];
-
-        if (msgArray[1]) {
-            this.dialog.link = msgArray[1];
-        }
-        this.dialog.display = true;
-    }
-
-    closeDialog() {
-        this.dialog.display = false;
-        this.dialog.content = store.EMPTY;
-    }
-
-    eventTimeListening() {
-        // tăng thời gian người dùng không hành động
-        if (this.timeSlient < store.MAX_TIMER) {
-            this.timeSlient++;
-            this.reloadTimer++;
-        }
-
-        // Tự đóng dialog khi quá thời gian
-        if (this.dialog.display) {
-            this.timeCloseDialog--;
-
-            if (this.timeCloseDialog < 0) {
-                this.closeDialog();
-            }
-        }
-
-        // Tự play video khi quá thời gian im lặng
-        if (!this.isVideoPlaying) {
-            if (this.timeSlient > store.TIME_SLIENT_TO_PLAY_CLIP) {
-                this.playVideo();
-            } else {
-                this.videoScreenCountDownSecond = store.TIME_SLIENT_TO_PLAY_CLIP - this.timeSlient;
-                this.videoScreenCountDownPercent = Math.round((this.videoScreenCountDownSecond / store.TIME_SLIENT_TO_PLAY_CLIP) * 100);
-            }
-        } else {
-            if (this.reloadTimer > store.RELOAD_PLAYLIST_TIME) {
-                this.loadPlaylist();
-            }
-        }
-
-        if (this.isElectronClient) {
-            this.getVideoConvertingPercent();
-
-            this.getCommandfromElectron();
-        }
-    }
-
     async setMuteVideo(isMute: boolean) {
         const videoElement = this.videoPlayer?.nativeElement;
         videoElement.muted = isMute;
@@ -329,6 +390,20 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         }
 
         this.scaleVideo = value / 100;
+    }
+
+    async setVideoStatus() {
+        if (!this.isVideoPlaying) {
+            await this.pauseVideo(true);
+            return;
+        }
+
+        if (this.dialogSearch.display) {
+            await this.pauseVideo(true);
+            return;
+        }
+
+        await this.pauseVideo(false);
     }
 
     async setVolumeVideo(value: number) {
@@ -372,17 +447,29 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
             videoElement.load();
             videoElement.currentTime = 0;
         }
+
+        this.setVideoStatus();
+        this.isVideoPlaying = true;
+        this.reset();
+    }
+
+    async pauseVideo(isPause: boolean) {
+        const videoElement = this.videoPlayer?.nativeElement;
+        if (isPause) {
+            videoElement.pause();
+            return;
+        }
+
         try {
-            videoElement.play();
+            if (videoElement.paused) {
+                videoElement.play();
+            }
         } catch (ex) { };
 
         if (videoElement.paused) {
             videoElement.muted = true;
             videoElement.play();
         }
-
-        this.isVideoPlaying = true;
-        this.reset();
     }
 
     async stopVideo() {
@@ -429,9 +516,7 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
     // }
 
     async playNextVideo(tryTime = 0, isPlayVideoConverted = false) {
-        if (tryTime > store.MAX_TRY_NEXT_PLAY) {
-            return;
-        }
+        if (tryTime > store.MAX_TRY_NEXT_PLAY) return;
 
         this.showLog(`---------playNextVideo-------------`);
 
@@ -477,6 +562,7 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
 
     reset() {
         this.timeSlient = 0;
+        this.isHideExclamation = false;
     }
 
     resetTime(isMax = false) {
@@ -497,17 +583,16 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
             this.playlist = data;
             this.currentVideoIndex = this.videoPlayingIndex = -1;
 
-            if (this.isVideoPlaying) {
+            if (this.isVideoPlaying)
                 await this.playNextVideo();
-            }
         }
     }
 
     async isPlayListChanged(oldPlaylist: any[], newPlaylist: any[]) {
         if ((newPlaylist || []).length == 0) {
-            if (await this.loadPlaylistDefault(true)) {
+            if (await this.loadPlaylistDefault(true))
                 await this.setPlaylist(this.playlistDefault);
-            }
+
             return false;
         }
 
@@ -537,14 +622,6 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         }
 
         return false;
-    }
-
-    timer() {
-        if (this.scanTimer > 999) {
-            return;
-        }
-
-        this.scanTimer++;
     }
 
     async getVideoPath(url: string, isConvert: boolean) {
@@ -615,9 +692,8 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         try {
             const result = await window.electronAPI.videoStreaming(url).catch();
             if (result) {
-                if (result == 'error') {
+                if (result == 'error')
                     return result;
-                }
 
                 return `file://${result}`;
             }
@@ -660,8 +736,7 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
         try {
             const result = await window.electronAPI.getVideoConvertingPercent().catch();
 
-            if (this.videoConvertingPercent == 0 && result == 0)
-                return;
+            if (this.videoConvertingPercent == 0 && result == 0) return;
 
             if (this.videoConvertingPercent > 0 && result == 0 && this.videoUrlGetting)
                 await this.playNextVideo(0, true);
@@ -681,9 +756,8 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
             if (result) {
                 const rsString = JSON.stringify(result);
 
-                if (this.electronCommands != rsString) {
+                if (this.electronCommands != rsString)
                     this.electronCommands = rsString;
-                }
             }
 
             if (typeof result?.muted == 'boolean') {
@@ -693,6 +767,86 @@ export class ProductInfoComponent implements OnInit, AfterViewInit {
                     videoElement.muted = result.muted;
             }
         } catch (error) { }
+    }
+    // ---------------------------------------------------------
+
+    // ------------------ Common Method -------------------------
+
+    async Valid() {
+        this.bsCode = this.bookstoreService.getBookstore();
+
+        this.route.paramMap.subscribe(params => {
+            if (params.has('bsCode')) {
+                let bsCode = params.get('bsCode') || store.EMPTY;
+                if (this.utilService.parseString(bsCode)) {
+                    this.bookstoreService.setBookstore(this.utilService.parseString(bsCode));
+                    this.bsCode = this.utilService.parseString(bsCode);
+                }
+            }
+            if (params.has('clientCode')) {
+                let clientCode = params.get('clientCode') || store.EMPTY;
+                if (this.utilService.parseString(clientCode)) {
+                    this.clientCode = this.utilService.parseString(clientCode);
+                }
+            }
+        });
+
+        if (!this.bsCode) {
+            this.router.navigate(['/bsCode']);
+            return;
+        }
+    }
+
+    eventTimeListening() {
+        // tăng thời gian người dùng không hành động
+        if (this.timeSlient < store.MAX_TIMER) {
+            this.timeSlient++;
+            this.reloadTimer++;
+        }
+
+        // Tự đóng dialog khi quá thời gian
+        if (this.dialog.display) {
+            this.timeCloseDialog--;
+
+            if (this.timeCloseDialog < 0)
+                this.closeDialog();
+        }
+
+        if (this.dialogSearch.display) {
+            this.timeCloseSearchBox--;
+            this.timePercentCloseSearchBox = Math.round((this.timeCloseSearchBox / store.TIME_TO_CLOSE_SEARCH_BOX) * 100);
+
+            if (this.timeCloseSearchBox < 0)
+                this.closeSearchDialog();
+        }
+
+
+        // Tự play video khi quá thời gian im lặng
+        if (!this.isVideoPlaying) {
+            if (this.timeSlient > store.TIME_SLIENT_TO_PLAY_CLIP) {
+                this.playVideo();
+            } else {
+                this.videoScreenCountDownSecond = store.TIME_SLIENT_TO_PLAY_CLIP - this.timeSlient;
+                this.videoScreenCountDownPercent = Math.round((this.videoScreenCountDownSecond / store.TIME_SLIENT_TO_PLAY_CLIP) * 100);
+            }
+        } else {
+            this.setVideoStatus();
+            if (this.reloadTimer > store.RELOAD_PLAYLIST_TIME)
+                this.loadPlaylist();
+        }
+
+        if (this.isElectronClient) {
+            this.getVideoConvertingPercent();
+            this.getCommandfromElectron();
+        }
+    }
+
+
+    timer() {
+        if (this.scanTimer > 999)
+            return;
+
+        this.scanTimer++;
     }
 
     showLog(text: string) {

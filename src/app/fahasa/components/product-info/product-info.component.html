@@ -1,8 +1,11 @@
 <div class="surface-0 full-screen">
     <div class="fhs-product-info" [ngClass]="{'hidden': isVideoPlaying}">
         <div class="fhs-product-image">
-            <p-image class="fhs-product-image" src="{{product.image}}" (onImageError)="onImageError()" loading="lazy"
-                alt="Image"></p-image>
+            <p-image src="{{product.image}}" (onImageError)="onImageError()" loading="eager" alt="Image"></p-image>
+            <div class="flex align-items-center justify-content-center">
+                <p-button icon="pi pi-search" label="{{btnSearch.label}}" outlined="true"
+                    (click)="showSearchDialog()" />
+            </div>
         </div>
         <div class="fhs-product-detail ">
             <div class="fhs-product-detail-name">{{product.name}}</div>
@@ -39,7 +42,7 @@
 
                 <div class="fhs-product-detail-description-title">{{descriptionTitle}}</div>
 
-                <div class="fhs-product-detail-description-content"
+                <div class="fhs-product-detail-description-content fhs_scrollbar" (scroll)="onScroll($event)"
                     *ngIf="product.productDescription; else noDescription" [innerHTML]="product.productDescription">
                 </div>
 
@@ -53,10 +56,14 @@
                 </ng-template>
 
             </div>
-            <div class="fhs-product-detail-description-gradient" *ngIf="product.productDescription"></div>
+            <div class="fhs-product-detail-description-gradient"
+                *ngIf="product.productDescription && !isHideExclamation"></div>
         </div>
-        <p-knob [(ngModel)]="videoScreenCountDownPercent" valueTemplate="{{videoScreenCountDownSecond}}s"
-            [strokeWidth]="10" [showValue]="true" [size]="40" [readonly]="true" />
+        <p-knob class="cursor-pointer" [(ngModel)]="videoScreenCountDownPercent" [valueTemplate]="''" [strokeWidth]="10"
+            [showValue]="true" [size]="40" [readonly]="true" (click)="playVideo()" />
+        <div class="knob-overlay cursor-pointer" (click)="playVideo()">
+            <i class="pi pi-times"></i>
+        </div>
     </div>
     <div class="fhs-video" [ngClass]="{'hidden': !isVideoPlaying}">
         <video #videoPlayer width="{{screenWidth}}" height="{{screenHeight}}" (ended)="playNextVideo()" controls="false"
@@ -70,20 +77,75 @@
                     [(ngModel)]="videoConvertingPercent" valueTemplate="{{videoConvertingPercent}}%" [strokeWidth]="10"
                     [showValue]="true" [size]="40" [readonly]="true" />
 
-                <div class="text-xs text-primary">
+                <div class="text-xs bg-black-alpha-30 text-white p-2 border-circle">
                     {{videoPlayingIndex +1}}/{{playlist.length}}
                 </div>
             </div>
         </div>
     </div>
 </div>
-<div class="fhs-cover"></div>
+<div *ngIf="isVideoPlaying" class="fhs-cover" (click)="showSearchDialog()"></div>
 
-<p-dialog styleClass="fhs-dialog" [(visible)]="dialog.display" header="{{dialog.title}}" [closable]="false"
-    [modal]="true" showEffect="fade" [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+<p-dialog styleClass="fhs-dialog" [(visible)]="dialog.display" header="{{dialog.title}}" [modal]="true"
+    showEffect="fade" [draggable]="false" [resizable]="false" (onHide)="closeDialog()"
+    (click)="onClickDialog(dialog, $event)">
     <div class="fhs-dialog-content">
         <div class="fhs-dialog-content-notification" [innerHTML]="dialog.content"></div>
     </div>
     <ng-template pTemplate="footer">
+    </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="dialogSearch.display" header="{{dialogSearch.title}}" [modal]="true"
+    styleClass="fhs-dialog fhs-dialog-small p-fluid" (onHide)="closeSearchDialog()"
+    (click)="onClickDialog(dialogSearch, $event)">
+    <ng-template pTemplate="content">
+
+        <div class="flex flex-column gap-4 justify-content-center w-full">
+            <span class="p-input-icon-right">
+                <input #txtSearchElement pInputText pAutoFocus [autofocus]="true"
+                    [ngClass]="{'ng-invalid': utilService.isError(txtSearch)}"
+                    class="p-inputtext ng-dirty w-full text-3xl text-center" [(ngModel)]="txtSearch.value"
+                    (keyup.enter)="search()" (ngModelChange)="onChange(txtSearch)" [attr.type]="txtSearch.type"
+                    [attr.placeholder]="txtSearch.placeholder" [attr.maxlength]="txtSearch.maxlength" pSize="large"
+                    placeholder="Large" />
+                <i *ngIf="txtSearch.value" class="pi pi-times cursor-pointer" (click)="clearSearch()"></i>
+            </span>
+
+            <div class="virtual-keyboard w-full">
+                <div class="virtual-row">
+                    <p-button label="1" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('1')" />
+                    <p-button label="2" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('2')" />
+                    <p-button label="3" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('3')" />
+                </div>
+                <div class="virtual-row">
+                    <p-button label="4" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('4')" />
+                    <p-button label="5" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('5')" />
+                    <p-button label="6" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('6')" />
+                </div>
+                <div class="virtual-row">
+                    <p-button label="7" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('7')" />
+                    <p-button label="8" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('8')" />
+                    <p-button label="9" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('9')" />
+                </div>
+                <div class="virtual-row">
+                    <p-button icon="pi pi-arrow-left" [outlined]="true" (severity)="this.virtualKeyboard.severity"
+                        (click)="onKeyPress('delete')" />
+                    <p-button label="0" [outlined]="true" (click)="onKeyPress('0')" />
+                    <p-button icon="pi pi-search" (severity)="this.virtualKeyboard.severity" (onClick)="search()"
+                        [raised]="true" />
+                </div>
+            </div>
+        </div>
+
     </ng-template>
 </p-dialog>

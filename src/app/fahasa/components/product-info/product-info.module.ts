@@ -8,6 +8,7 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { KnobModule } from 'primeng/knob';
 import { FormsModule } from '@angular/forms';
+import { AutoFocusModule } from 'primeng/autofocus';
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { FormsModule } from '@angular/forms';
         ButtonModule,
         FormsModule,
         KnobModule,
+        AutoFocusModule,
         RouterModule.forChild([{ path: '', component: ProductInfoComponent }]),
     ],
     declarations: [ProductInfoComponent,]
