@@ -125,7 +125,7 @@ export class RoleComponent implements OnInit {
             "centers": {
                 id: 'centers' as keyof model,
                 label: await this.languageService.translateType(LanguageType.center, "Center"),
-                placeholder: await this.languageService.translateType(LanguageType.center, "Choose Center"),
+                placeholder: await this.languageService.translateType(LanguageType.center, "Choose center"),
                 required: false,
                 error: '',
                 source: [],
@@ -164,6 +164,25 @@ export class RoleComponent implements OnInit {
                 tableDisabled: true,
                 tableVisable: false,
             },
+            "isShowAutoTv": {
+                id: 'isShowAutoTv' as keyof model,
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} isShowAutoTv`),
+                placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} isShowAutoTv`),
+                required: false,
+                error: '',
+                value: undefined,
+                defaultValue: false,
+                min: store.MIN,
+                max: store.MAX,
+                type: InputFType.boolean,
+                visable: true,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 12rem;',
+                tableBodyStyle: 'text-align: center;',
+                tableDisabled: false,
+                tableVisable: true,
+                editerDisabled: false,
+            },
             "isClientEditer": {
                 id: 'isClientEditer' as keyof model,
                 label: await this.languageService.translateType(this.modelType, `${this.modelStr} isClientEditer`),
@@ -171,7 +190,7 @@ export class RoleComponent implements OnInit {
                 required: false,
                 error: '',
                 value: undefined,
-                defaultValue: '',
+                defaultValue: false,
                 min: store.MIN,
                 max: store.MAX,
                 type: InputFType.boolean,
@@ -180,7 +199,9 @@ export class RoleComponent implements OnInit {
                 tableHeaderStyle: 'min-width: 13rem;',
                 tableBodyStyle: 'text-align: center;',
                 tableDisabled: false,
-                tableVisable: true,
+                tableVisable: false,
+                editerDisabled: true,
+                editerClass: 'pl-4',
             },
             "isClientGroupEditer": {
                 id: 'isClientGroupEditer' as keyof model,
@@ -189,7 +210,7 @@ export class RoleComponent implements OnInit {
                 required: false,
                 error: '',
                 value: undefined,
-                defaultValue: '',
+                defaultValue: false,
                 min: store.MIN,
                 max: store.MAX,
                 type: InputFType.boolean,
@@ -198,7 +219,9 @@ export class RoleComponent implements OnInit {
                 tableHeaderStyle: 'min-width: 17rem;',
                 tableBodyStyle: 'text-align: center;',
                 tableDisabled: false,
-                tableVisable: true,
+                tableVisable: false,
+                editerDisabled: true,
+                editerClass: 'pl-4',
             },
             "isVideoEditer": {
                 id: 'isVideoEditer' as keyof model,
@@ -207,7 +230,7 @@ export class RoleComponent implements OnInit {
                 required: false,
                 error: '',
                 value: undefined,
-                defaultValue: '',
+                defaultValue: false,
                 min: store.MIN,
                 max: store.MAX,
                 type: InputFType.boolean,
@@ -216,7 +239,48 @@ export class RoleComponent implements OnInit {
                 tableHeaderStyle: 'min-width: 13rem;',
                 tableBodyStyle: 'text-align: center;',
                 tableDisabled: false,
+                tableVisable: false,
+                editerDisabled: true,
+                editerClass: 'pl-4',
+            },
+            "isShowFhubTv": {
+                id: 'isShowFhubTv' as keyof model,
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} isShowFhubTv`),
+                placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} isShowFhubTv`),
+                required: false,
+                error: '',
+                value: undefined,
+                defaultValue: false,
+                min: store.MIN,
+                max: store.MAX,
+                type: InputFType.boolean,
+                visable: true,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 12rem;',
+                tableBodyStyle: 'text-align: center;',
+                tableDisabled: false,
                 tableVisable: true,
+                editerDisabled: false,
+            },
+            "isFhubTvEditer": {
+                id: 'isFhubTvEditer' as keyof model,
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} isFhubTvEditer`),
+                placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} isFhubTvEditer`),
+                required: false,
+                error: '',
+                value: undefined,
+                defaultValue: false,
+                min: store.MIN,
+                max: store.MAX,
+                type: InputFType.boolean,
+                visable: true,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 13rem;',
+                tableBodyStyle: 'text-align: center;',
+                tableDisabled: false,
+                tableVisable: false,
+                editerDisabled: true,
+                editerClass: 'pl-4',
             },
             "enabled": {
                 id: 'enabled' as keyof model,
@@ -320,6 +384,14 @@ export class RoleComponent implements OnInit {
                 value: 'deactive'
             },
             {
+                label: await this.languageService.translate('AutoTv Active') + " (autotv_active)",
+                value: 'autotv_active'
+            },
+            {
+                label: await this.languageService.translate('AutoTv Deactive') + " (autotv_deactive)",
+                value: 'autotv_deactive'
+            },
+            {
                 label: await this.languageService.translate('Client Active') + " (client_active)",
                 value: 'client_active'
             },
@@ -342,6 +414,22 @@ export class RoleComponent implements OnInit {
             {
                 label: await this.languageService.translate('Video Deactive') + " (video_deactive)",
                 value: 'video_deactive'
+            },
+            {
+                label: await this.languageService.translate('FhubTv Active') + " (fhubtv_active)",
+                value: 'fhubtv_active'
+            },
+            {
+                label: await this.languageService.translate('FhubTv Deactive') + " (fhubtv_deactive)",
+                value: 'fhubtv_deactive'
+            },
+            {
+                label: await this.languageService.translate('FhubTv Editer Active') + " (fhubtv_editer_active)",
+                value: 'fhubtv_editer_active'
+            },
+            {
+                label: await this.languageService.translate('FhubTv Editer Deactive') + " (fhubtv_editer_deactive)",
+                value: 'fhubtv_editer_deactive'
             },
         ];
 
@@ -424,6 +512,53 @@ export class RoleComponent implements OnInit {
 
                     this.isSearching = !this.isSearching;
                     await this.reLoad();
+                }
+                break;
+            case 'isShowAutoTv':
+                if (input.value != input.previousValue) {
+                    if (input.value) {
+                        this.inputItems['isClientEditer'].editerDisabled = false;
+                        this.inputItems['isClientGroupEditer'].editerDisabled = false;
+                        this.inputItems['isVideoEditer'].editerDisabled = false;
+                    } else {
+                        this.inputItems['isClientEditer'].editerDisabled = true;
+                        this.inputItems['isClientGroupEditer'].editerDisabled = true;
+                        this.inputItems['isVideoEditer'].editerDisabled = true;
+
+                        this.inputItems['isClientEditer'].value = false;
+                        this.inputItems['isClientGroupEditer'].value = false;
+                        this.inputItems['isVideoEditer'].value = false;
+                    }
+                }
+                break;
+            case 'isClientEditer':
+                if (!this.inputItems['isShowAutoTv'].value && input.value) {
+                    input.value = false;
+                }
+                break;
+            case 'isClientGroupEditer':
+                if (!this.inputItems['isShowAutoTv'].value && input.value) {
+                    input.value = false;
+                }
+                break;
+            case 'isVideoEditer':
+                if (!this.inputItems['isShowAutoTv'].value && input.value) {
+                    input.value = false;
+                }
+                break;
+            case 'isShowFhubTv':
+                if (input.value != input.previousValue) {
+                    if (input.value) {
+                        this.inputItems['isFhubTvEditer'].editerDisabled = false;
+                    } else {
+                        this.inputItems['isFhubTvEditer'].editerDisabled = true;
+                        this.inputItems['isFhubTvEditer'].value = false;
+                    }
+                }
+                break;
+            case 'isFhubTvEditer':
+                if (!this.inputItems['isShowFhubTv'].value && input.value) {
+                    input.value = false;
                 }
                 break;
         }
@@ -553,6 +688,11 @@ export class RoleComponent implements OnInit {
 
         await this.reset();
 
+        this.inputItemsArray.forEach((data) => {
+            if (data.type == InputFType.boolean)
+                this.onChange(data);
+        });
+
         if (showDialog) {
             await this.showDialog();
         }
@@ -566,10 +706,11 @@ export class RoleComponent implements OnInit {
         this.inputItemsArray.forEach((data) => {
             data.value = this.item[data.id as keyof model] as any;
 
-            if (data.type == InputFType.pickList) {
+            if (data.type == InputFType.pickList)
                 this.setPickListSelected(data.id || '', data.value);
-            }
 
+            if (data.type == InputFType.boolean)
+                this.onChange(data);
         });
 
         await this.showDialog();

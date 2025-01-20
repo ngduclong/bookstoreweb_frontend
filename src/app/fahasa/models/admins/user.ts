@@ -14,4 +14,7 @@ export interface UserModel {
     homePage?: string;
     enabled?: boolean;
     created?: Date;
+    updated?: Date;
+    createdBy?: UserModel;
+    updatedBy?: UserModel;
 }

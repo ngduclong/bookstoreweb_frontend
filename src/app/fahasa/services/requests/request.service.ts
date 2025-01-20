@@ -72,7 +72,7 @@ export class RequestService {
       centerCode = 'all';
 
     const url = `${environment.apiUrl}/${entity}/create/${centerCode}`;
-    return this.httpService.post<any>(`${url}`, item);
+    return this.httpService.patch<any>(`${url}`, item);
   }
 
   update(entity: string, item: any, centerCode = 'all'): Observable<any> {
@@ -81,6 +81,18 @@ export class RequestService {
 
     const url = `${environment.apiUrl}/${entity}/update/${centerCode}/${item.id}`;
     return this.httpService.patch<any>(`${url}`, item);
+  }
+
+  action(entity: string, items: any[], centerCode = 'all', actionName: string): Observable<any> {
+    if (!centerCode)
+      centerCode = 'all';
+
+    const url = `${environment.apiUrl}/${entity}/action/${centerCode}`;
+    let body: any = {
+      action: actionName,
+      ids: items.map(item => item.id).join(',')
+    };
+    return this.httpService.post<any>(`${url}`, body);
   }
 
   delete(entity: string, items: any[], centerCode = 'all'): Observable<any> {
@@ -115,12 +127,7 @@ export class RequestService {
 
   patch(entity: string, params: any, isEntity = true): Observable<any> {
     const url = isEntity ? `${environment.apiUrl}/${entity}` : entity;
-    let options: any = {};
-    options.responseType = 'json';
-    options.withCredentials = true;
-    options.params = params;
-
-    return this.httpService.get<any>(`${url}`, options);
+    return this.httpService.patch<any>(`${url}`, params);
   }
   // ---------------------------------------------------------
 }

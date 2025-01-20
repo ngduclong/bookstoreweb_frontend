@@ -1,4 +1,5 @@
 import { BookstoreModel } from "./bookstore";
+import { UserModel } from "./user";
 
 export interface ClientModel {
     id?: string;
@@ -13,4 +14,7 @@ export interface ClientModel {
     isOnline?: boolean;
     enabled?: boolean;
     created?: Date;
+    updated?: Date;
+    createdBy?: UserModel;
+    updatedBy?: UserModel;
 }

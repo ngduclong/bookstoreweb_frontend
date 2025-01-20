@@ -1,0 +1,17 @@
+{
+    "FhubTv": "Thiết Bị Fhub Tv",
+    "FhubTv Management": "Quản Lý Thông Tin Thiết Bị Fhub Tv",
+    "FhubTv Infomation": "Thông Tin Thiết Bị",
+    "FhubTv isHorizontal": "Màn Hình Ngang",
+    "FhubTv isLock": "Khóa Agent App",
+    "FhubTv Description": "Ghi chú",
+    "FhubTv Name": "Tên Thiết Bị",
+    "FhubTv Code": "Mã Thiết Bị",
+    "FhubTv Serial": "Mã CCDC",
+    "FhubTv Info": "Thông Tin Thiết Bị",
+
+    "Press fhubtv name": "Nhập tên thiết bị",
+    "Press fhubtv serial": "Nhập mã CCDC",
+    "Press fhubtv description": "Nhập ghi chú",
+    "Choose fhubtv": "Chọn thiết bị"
+}

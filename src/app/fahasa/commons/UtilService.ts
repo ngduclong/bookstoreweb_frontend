@@ -89,6 +89,15 @@ export class UtilService {
       return false;
     }
   }
+  validateVersion(data: string = ''): boolean {
+    var filter = /^([0-9]{1,2}\.[0-9]{1,2})(\.[0-9]{1,2})?$/;
+
+    if (filter.test(data)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
   async validateInput(item: InputModel, isSetErrorMsg = true, isCheckFormat = false): Promise<boolean> {
     item.value = this.parseInput(item.value, item.type || InputFType.text) as any;
     if (isSetErrorMsg) {
@@ -410,7 +419,10 @@ export class UtilService {
     } else if (data?.user) {
 
       if (data.user.roles?.length) {
-        data.user.homePage = `/admins/client/${data.user.roles[0].code}`;
+        if (data.user.roles[0].isShowAutoTv)
+          data.user.homePage = `/admins/client/${data.user.roles[0].code}`;
+        else
+          data.user.homePage = `/admins/fhubtv/${data.user.roles[0].code}`;
       } else if (data.user.isAdmin) {
         data.user.homePage = `/admins/center`;
       }
@@ -753,6 +765,19 @@ export class UtilService {
     url = url.replaceAll('%20', ' ');
     const urlNew = url.split('/');
     return urlNew[urlNew.length - 1];
+  }
+
+  getFileExtension(url: string = '') {
+    if (!url)
+      return url;
+
+    let urls = url.split('.');
+
+    if (urls.length > 1) {
+      return urls[(urls.length - 1)].toLowerCase();
+    }
+
+    return '';
   }
 
   addPropertiesInput(inputItems: any) {

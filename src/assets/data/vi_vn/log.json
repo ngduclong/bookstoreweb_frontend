@@ -1,0 +1,15 @@
+{
+    "Log": "Log",
+    "Log Management": "Quản Lý Log",
+    "Log Model": "Model",
+    "Log ModelDetail": "Current Value",
+    "Log Action": "Action",
+    "Log Model_id": "Mã Model",
+    "Log Value": "Value Change",
+
+    "Press log model": "Nhập model",
+    "Press log modelDetail": "Nhập item",
+    "Press log action": "Nhập action",
+    "Press log model_id": "Nhập model id",
+    "Press log value": "Nhập value"
+}

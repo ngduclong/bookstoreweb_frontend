@@ -1,4 +1,5 @@
 import { CenterModel } from "./center";
+import { UserModel } from "./user";
 
 export interface BookstoreModel {
     id?: string;
@@ -8,4 +9,7 @@ export interface BookstoreModel {
     keyword?: string;
     enabled?: boolean;
     created?: Date;
+    updated?: Date;
+    createdBy?: UserModel;
+    updatedBy?: UserModel;
 }

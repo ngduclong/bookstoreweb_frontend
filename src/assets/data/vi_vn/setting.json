@@ -1,0 +1,15 @@
+{
+    "Setting": "Setting",
+    "Setting Management": "Quản lý Thông Tin Setting",
+    "Setting Infomation": "Thông Tin Setting",
+    "Setting settingKey": "Key",
+    "Setting valueType": "Type",
+    "Setting settingValue": "Value",
+    "Setting fileUrl": "File Link",
+    "Setting file": "File",
+
+    "Press setting settingKey": "Nhập key",
+    "Press setting settingValue": "Nhập value",
+    "Choose type": "Chọn Type",
+    "Choose file": "Chọn File"
+}

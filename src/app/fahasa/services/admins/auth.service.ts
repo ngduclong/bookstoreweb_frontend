@@ -5,6 +5,7 @@ import { RequestService } from '../requests/request.service'
 import { CacheService } from '@commons/CacheService';
 import { UtilService } from '@commons/UtilService';
 import { UserModel } from '@models/admins/user';
+import { PasswordModel } from '@models/admins/password';
 import { LayoutService, store } from '@commons/GlobalService';
 
 /**
@@ -85,7 +86,10 @@ export class AuthService {
 
   async setUser(data: UserModel) {
     if (data.roles?.length) {
-      data.homePage = `/admins/client/${data.roles[0].code}`;
+      if (data.roles[0].isShowAutoTv)
+        data.homePage = `/admins/client/${data.roles[0].code}`;
+      else
+        data.homePage = `/admins/fhubtv/${data.roles[0].code}`;
     } else if (data.isAdmin) {
       data.homePage = `/admins/center`;
     }
@@ -110,7 +114,7 @@ export class AuthService {
 
     const item = user.roles?.find(x => x.code === centerCode)
     if (item)
-      return item.isClientEditer ?? false;
+      return (item?.isShowAutoTv ?? false) && (item.isClientEditer ?? false);
 
     return false;
   }
@@ -122,7 +126,7 @@ export class AuthService {
 
     const item = user.roles?.find(x => x.code === centerCode)
     if (item)
-      return item.isClientGroupEditer ?? false;
+      return (item?.isShowAutoTv ?? false) && (item.isClientGroupEditer ?? false);
 
     return false;
   }
@@ -134,10 +138,45 @@ export class AuthService {
 
     const item = user.roles?.find(x => x.code === centerCode)
     if (item)
-      return item.isVideoEditer ?? false;
+      return (item?.isShowAutoTv ?? false) && (item.isVideoEditer ?? false);
 
     return false;
   }
 
+  async isFhubTvEditer(centerCode: string = '') {
+    const user = await this.getUser() as UserModel;
+    if (user.isAdmin)
+      return true;
+
+    const item = user.roles?.find(x => x.code === centerCode)
+    if (item) { }
+    return (item?.isShowFhubTv ?? false) && (item?.isFhubTvEditer ?? false);
+
+    return false;
+  }
+
+  async changePassword(item: PasswordModel) {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      const user = await this.getUser() as UserModel;
+
+      return await this.requestService.patch(`profile/password-update/${user?.id}`, item).pipe(take(1)).toPromise().then(res => {
+        this.layoutService.hideLoading();
+
+        if (res.success)
+          return;
+
+        return res.message;
+      });
+
+    } catch (ex) {
+      rs = await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
+  }
   // ---------------------------------------------------------
 }

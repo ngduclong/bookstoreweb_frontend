@@ -11,13 +11,16 @@ export enum InputFType {
     dropdown = 'dropdown',
     pickList = 'pickList',
     uploadVideo = 'uploadVideo',
+    uploadFile = 'uploadFile',
     telephone = 'telephone',
     password = 'password',
     tax = 'tax',
+    link = 'link',
     percent = 'percent',
     network = 'network',
     code = 'code',
     bscode = 'bscode',
+    status = 'status',
 }
 
 export enum ReloadType {
@@ -60,8 +63,11 @@ export enum LanguageType {
     client = 'client',
     clientGroup = 'clientGroup',
     video = 'video',
+    fhubtv = 'fhubtv',
     user = 'user',
     role = 'role',
+    setting = 'setting',
+    log = 'log',
     error = 'error',
     success = 'success',
 }

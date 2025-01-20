@@ -78,9 +78,8 @@ export class RoleService {
       await this.requestService.delete(this.entity, item).pipe(take(1)).toPromise().then(res => {
         this.layoutService.hideLoading();
 
-        if (res.success) {
+        if (res.success)
           return;
-        }
 
         rs = res.message;
       });

@@ -41,7 +41,8 @@
                                 [ngClass]="{'ng-invalid': utilService.isError(txtPassword)}"
                                 [(ngModel)]="txtPassword.value" (keyup.enter)="onEnterPress()"
                                 [attr.type]="txtPassword.type" [feedback]="false" [toggleMask]="false"
-                                [placeholder]="txtPassword.placeholder" [attr.maxlength]="txtPassword.maxlength">
+                                [placeholder]="txtPassword.placeholder" [attr.maxlength]="txtPassword.maxlength"
+                                [toggleMask]="true">
                             </p-password>
                         </div>
                         <div class="mt-1 flex justify-content-end" *ngIf="utilService.isError(txtPassword)">

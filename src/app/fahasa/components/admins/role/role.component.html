@@ -135,7 +135,8 @@
     <ng-template pTemplate="content">
 
         <div class="field" *ngFor="let inputItem of inputItemsArray"
-            [ngClass]="{'flex align-items-center': inputItem.type == 'boolean'}">
+            [ngClass]="{'flex align-items-center': inputItem.type == 'boolean'}"
+            class="{{inputItem.editerClass || ''}}">
             <label for="inputItem.id" *ngIf="inputItem.visable">{{inputItem.label}} <i class="text-red-500"
                     *ngIf="inputItem.required">*</i></label>
 
@@ -163,7 +164,8 @@
 
                 <ng-container *ngSwitchCase="'boolean'">
                     <div class="align-items-center pl-4">
-                        <p-inputSwitch [(ngModel)]="inputItem.value" />
+                        <p-inputSwitch [(ngModel)]="inputItem.value" [disabled]="inputItem.editerDisabled || false"
+                            (onChange)="onChange(inputItem)" />
                     </div>
                 </ng-container>
 

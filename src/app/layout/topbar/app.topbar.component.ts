@@ -5,6 +5,9 @@ import { filter, map, mergeMap } from 'rxjs';
 import { AuthService } from '@services/admins/auth.service';
 import { LanguageService } from '@services/commons/language.service';
 import { ButtonModel } from '@models/component';
+import { PasswordComponent } from '@components/uikits/password/password.component';
+
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
     selector: 'app-topbar',
@@ -16,6 +19,8 @@ export class AppTopBarComponent {
     marginTopHide: string = '0px';
 
     btnLogout!: ButtonModel;
+    btnChangePassword!: ButtonModel;
+    ref: DynamicDialogRef | undefined;
 
     @ViewChild('menubutton') menuButton!: ElementRef;
 
@@ -35,6 +40,7 @@ export class AppTopBarComponent {
     constructor(
         public layoutService: LayoutService,
         public languageService: LanguageService,
+        public dialogService: DialogService,
         private router: Router,
         private route: ActivatedRoute,
         private authService: AuthService,
@@ -60,6 +66,10 @@ export class AppTopBarComponent {
         this.btnLogout = {
             label: await this.languageService.translate('Logout'),
         };
+
+        this.btnChangePassword = {
+            label: await this.languageService.translate('Change Password'),
+        };
     }
 
     async logout() {
@@ -71,5 +81,30 @@ export class AppTopBarComponent {
 
     async setTopTitle(data: string) {
         this.topTitle = await this.languageService.translate(data ?? this.topTitleDefault);
+    }
+
+    async showChangePassword() {
+        if (this.ref) {
+            this.ref?.destroy();
+        }
+
+        this.ref = this.dialogService.open(PasswordComponent, {
+            header: await this.languageService.translate('Change Password'),
+            styleClass: 'fhs-dialog p-fluid',
+            contentStyle: { overflow: 'auto' },
+            data: {},
+            breakpoints: {
+                '960px': '90vw',
+                '640px': '90vw'
+            },
+            // templates: {
+            //     footer: Footer
+            // }
+        });
+
+        this.ref.onClose.subscribe((result) => {
+            console.log(result);
+            this.ref?.destroy();
+        });
     }
 }

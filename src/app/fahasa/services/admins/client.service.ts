@@ -78,9 +78,8 @@ export class ClientService {
       await this.requestService.delete(this.entity, item, centerCode).pipe(take(1)).toPromise().then(res => {
         this.layoutService.hideLoading();
 
-        if (res.success) {
+        if (res.success)
           return;
-        }
 
         rs = res.message;
       });

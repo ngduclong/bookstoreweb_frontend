@@ -54,6 +54,16 @@ export const store = {
     MAX_FILE_VIDEO_SIZE: 1000000000,
     MAX_ROW_DEFAULT: 10,
     ALLOWP_REFIX_URLS: ['https://fhub-media.hn.ss.bfcplatform.vn'],
+
+    TYPES: [
+        { name: 'String', code: 'String', filter: 'String', accept: '' },
+        { name: 'Version', code: 'Version', filter: 'Version', accept: '' },
+        { name: 'File', code: 'File', filter: 'File', accept: '.zip,.apk' },
+    ],
+
+    Megabyte: 1024 * 1024,
+    MAX_UPLOAD_FILE_SIZE: 30 * 1024 * 1024,
+
 };
 
 export const MessageDefault = {
@@ -91,8 +101,11 @@ export class LayoutService {
         "Client": "pi-desktop",
         "Client Group": "pi-sitemap",
         "Video": "pi-youtube",
+        "FhubTv": "pi-android",
         "User": "pi-user",
         "Role": "pi-users",
+        "Log": "pi-history",
+        "Setting": "pi-cog",
     };
     isLoading: boolean = false;
     isShowSkeleton: boolean = false;
@@ -249,6 +262,17 @@ export class LayoutService {
             severity: severityType.Success,
             summary: (await this.languageService.translate('Notification')),
             detail: (await this.languageService.translate('Delete completed')),
+            life: 3000
+        };
+
+        this.messageService.add(data);
+    }
+
+    async showMessege(msg: string) {
+        let data = {
+            severity: severityType.Success,
+            summary: (await this.languageService.translate('Notification')),
+            detail: msg,
             life: 3000
         };
 

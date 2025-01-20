@@ -9,6 +9,8 @@ import { Observable, map, timeout, tap, retry, catchError } from "rxjs";
 @Injectable()
 export class HttpService {
 
+	exludeParams = ['created', 'updated', 'createdBy', 'updatedBy', 'keyword'];
+
 	constructor(
 		private httpClient: HttpClient,
 	) { }
@@ -78,19 +80,35 @@ export class HttpService {
 	}
 
 	public patch<T>(url: string, body: any, options?: {
-		headers?: HttpHeaders | {
-			[header: string]: string | string[];
-		};
+		headers?: HttpHeaders | { [header: string]: string | string[] };
 		observe?: 'body';
-		params?: HttpParams | {
-			[param: string]: string | string[];
-		};
+		params?: HttpParams | { [param: string]: string | string[] };
 		reportProgress?: boolean;
 		responseType?: 'json';
 		withCredentials?: true;
 	}): Observable<T> {
 
-		return this.httpClient.patch<T>(url, body, options).pipe(
+		if (typeof body['file'] == 'undefined') {
+			return this.httpClient.patch<T>(url, body, options).pipe(
+				timeout({ first: 5000 }),
+				map(res => {
+					return res;
+				})
+			);
+		}
+
+		const formData = new FormData();
+
+		// Append other fields from body
+		for (const key in body) {
+			if (body.hasOwnProperty(key)) {
+				if (!this.exludeParams.includes(key) && typeof body[key] != 'undefined') {
+					formData.append(key, body[key]);
+				}
+			}
+		}
+
+		return this.httpClient.patch<T>(url, formData).pipe(
 			timeout({ first: 5000 }),
 			map(res => {
 				return res;

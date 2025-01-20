@@ -3,9 +3,13 @@
     "Role Management": "Quản lý Thông Tin Role",
     "Role Infomation": "Thông Tin Role",
     "Role Name": "Tên Role",
+    "Role isShowFhubTv": "Quản lý FhubTv",
+    "Role isFhubTvEditer": "Điều Chỉnh FhubTv",
+
+    "Role isShowAutoTv": "Quản lý AutoTv",
     "Role isClientGroupEditer": "Điều Chỉnh Nhóm Thiết Bị",
     "Role isClientEditer": "Điều Chỉnh Thiết Bị",
     "Role isVideoEditer": "Điều Chỉnh Video",
-    "Press Role name": "Nhập tên role",
+    "Press role name": "Nhập tên role",
     "Choose role": "Chọn Role"
 }

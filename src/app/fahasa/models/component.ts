@@ -31,6 +31,7 @@ export interface InputModel {
     visable?: boolean;
     uploadUrl?: string;
     maxFileSize?: number;
+    uploadFileAccept?: string;
     icon?: string;
     suffix?: string | '';
     severity?: string | '';
@@ -40,6 +41,8 @@ export interface InputModel {
     tableVisable?: boolean;
     header?: string;
     field?: string;
+    editerDisabled?: boolean;
+    editerClass?: string | '';
 }
 
 export interface ButtonModel {
