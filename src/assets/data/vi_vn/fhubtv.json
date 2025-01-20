@@ -1,17 +1,17 @@
 {
-    "FhubTv": "Thiết Bị Fhub Tv",
-    "FhubTv Management": "Quản Lý Thông Tin Thiết Bị Fhub Tv",
-    "FhubTv Infomation": "Thông Tin Thiết Bị",
+    "FhubTv": "Tv Quảng Cáo",
+    "FhubTv Management": "Quản Lý Thông Tin Tv Quảng Cáo",
+    "FhubTv Infomation": "Thông Tin Tv Quảng Cáo",
     "FhubTv isHorizontal": "Màn Hình Ngang",
     "FhubTv isLock": "Khóa Agent App",
     "FhubTv Description": "Ghi chú",
-    "FhubTv Name": "Tên Thiết Bị",
-    "FhubTv Code": "Mã Thiết Bị",
+    "FhubTv Name": "Tên Tv",
+    "FhubTv Code": "Mã Tv",
     "FhubTv Serial": "Mã CCDC",
-    "FhubTv Info": "Thông Tin Thiết Bị",
+    "FhubTv Info": "Thông Tin Tv Quảng Cáo",
 
-    "Press fhubtv name": "Nhập tên thiết bị",
+    "Press fhubtv name": "Nhập tên Tv",
     "Press fhubtv serial": "Nhập mã CCDC",
     "Press fhubtv description": "Nhập ghi chú",
-    "Choose fhubtv": "Chọn thiết bị"
+    "Choose fhubtv": "Chọn Tv quảng cáo"
 }

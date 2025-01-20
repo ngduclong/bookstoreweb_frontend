@@ -91,7 +91,7 @@ export class AuthService {
       else
         data.homePage = `/admins/fhubtv/${data.roles[0].code}`;
     } else if (data.isAdmin) {
-      data.homePage = `/admins/center`;
+      data.homePage = `/admins/client/`;
     }
 
     this.layoutService.profile = data;

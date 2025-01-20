@@ -1,11 +1,11 @@
 {
-    "Client Group": "Nhóm Thiết bị",
-    "Client Group Management": "Quản lý Thông Tin Nhóm Thiết Bị",
-    "Client Group Infomation": "Thông Tin Nhóm Thiết Bị",
-    "Client Group Name": "Tên Nhóm Thiết Bị",
-    "Client Group Code": "Mã Nhóm Thiết Bị",
-    "Client Group Clients": "Danh Sách Thiết Bị",
-    "Press client group code": "Nhập mã nhóm thiết bị",
-    "Press client group name": "Nhập tên nhóm thiết bị",
-    "Choose group client": "Chọn nhóm thiết bị"
+    "Client Group": "Nhóm Máy Tra Giá",
+    "Client Group Management": "Quản Lý Thông Tin Nhóm Máy Tra Giá",
+    "Client Group Infomation": "Thông Tin Nhóm Máy Tra Giá",
+    "Client Group Name": "Tên Nhóm",
+    "Client Group Code": "Mã Nhóm",
+    "Client Group Clients": "Danh Sách Máy Tra Giá",
+    "Press client group code": "Nhập mã nhóm",
+    "Press client group name": "Nhập tên nhóm",
+    "Choose group client": "Chọn nhóm máy tra giá"
 }

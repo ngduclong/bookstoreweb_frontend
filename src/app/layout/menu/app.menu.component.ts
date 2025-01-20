@@ -23,15 +23,27 @@ export class AppMenuComponent implements OnInit {
 
                 if (item.isShowAutoTv) {
                     items.push(
-                        { label: 'Thiết Bị', icon: 'pi pi-fw ' + this.layoutService.icons['Client'], routerLink: [`/admins/client/${item.code}`] },
-                        { label: 'Nhóm Thiết Bị', icon: 'pi pi-fw ' + this.layoutService.icons['Client Group'], routerLink: [`/admins/clientgroup/${item.code}`] },
-                        { label: 'Video', icon: 'pi pi-fw ' + this.layoutService.icons['Video'], routerLink: [`/admins/video/${item.code}`] }
+                        {
+                            label: 'Máy Tra Giá',
+                            icon: 'pi pi-fw ' + this.layoutService.icons['Client'],
+                            items: [
+                                { label: 'Máy Tra Giá', icon: 'pi pi-fw ' + this.layoutService.icons['Client'], routerLink: [`/admins/client/${item.code}`] },
+                                { label: 'Nhóm Máy Tra Giá', icon: 'pi pi-fw ' + this.layoutService.icons['Client Group'], routerLink: [`/admins/clientgroup/${item.code}`] },
+                                { label: 'Video', icon: 'pi pi-fw ' + this.layoutService.icons['Video'], routerLink: [`/admins/video/${item.code}`] }
+                            ]
+                        }
                     );
                 }
 
                 if (item.isShowFhubTv) {
                     items.push(
-                        { label: 'Fhub Tv', icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'], routerLink: [`/admins/fhubtv/${item.code}`] }
+                        {
+                            label: 'Tv Quảng Cáo',
+                            icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'],
+                            items: [
+                                { label: 'Tv Quảng Cáo', icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'], routerLink: [`/admins/fhubtv/${item.code}`] }
+                            ]
+                        }
                     );
                 }
 
@@ -51,12 +63,24 @@ export class AppMenuComponent implements OnInit {
             this.model.push({
                 label: 'Management',
                 items: [
+                    {
+                        label: 'Máy Tra Giá',
+                        icon: 'pi pi-fw ' + this.layoutService.icons['Client'],
+                        items: [
+                            { label: 'Máy Tra Giá', icon: 'pi pi-fw ' + this.layoutService.icons['Client'], routerLink: ['/admins/client'] },
+                            { label: 'Nhóm Máy Tra Giá', icon: 'pi pi-fw ' + this.layoutService.icons['Client Group'], routerLink: ['/admins/clientgroup'] },
+                            { label: 'Video', icon: 'pi pi-fw ' + this.layoutService.icons['Video'], routerLink: ['/admins/video'] },
+                        ]
+                    },
+                    {
+                        label: 'Tv Quảng Cáo',
+                        icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'],
+                        items: [
+                            { label: 'Tv Quảng Cáo', icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'], routerLink: ['/admins/fhubtv'] },
+                        ]
+                    },
                     { label: 'Trung Tâm', icon: 'pi pi-fw ' + this.layoutService.icons['Center'], routerLink: ['/admins/center'] },
                     { label: 'Nhà Sách', icon: 'pi pi-fw ' + this.layoutService.icons['Bookstore'], routerLink: ['/admins/bookstore'] },
-                    { label: 'Thiết bị', icon: 'pi pi-fw ' + this.layoutService.icons['Client'], routerLink: ['/admins/client'] },
-                    { label: 'Nhóm thiết bị', icon: 'pi pi-fw ' + this.layoutService.icons['Client Group'], routerLink: ['/admins/clientgroup'] },
-                    { label: 'Video', icon: 'pi pi-fw ' + this.layoutService.icons['Video'], routerLink: ['/admins/video'] },
-                    { label: 'Fhub Tv', icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'], routerLink: ['/admins/fhubtv'] },
                     { label: 'User', icon: 'pi pi-fw ' + this.layoutService.icons['User'], routerLink: ['/admins/user'] },
                     { label: 'Role ', icon: 'pi pi-fw ' + this.layoutService.icons['Role'], routerLink: ['/admins/role'] },
                     { label: 'Setting ', icon: 'pi pi-fw ' + this.layoutService.icons['Setting'], routerLink: ['/admins/setting'] },

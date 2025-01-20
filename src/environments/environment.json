@@ -1,7 +1,7 @@
 {
   "production": true,
   "isFabico": false,
-  "cacheVersion": "1.3",
+  "cacheVersion": "1.0",
   "cookieExpiredDays": 30,
   "apiUrl": "/api",
   "baseHref": "/",

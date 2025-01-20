@@ -10,8 +10,8 @@
     "Video Priority": "Ưu Tiên",
     "Video Scale": "Scale",
     "Video Playlist": "Playlist Video",
-    "Video Clients": "Thiết Bị",
-    "Video Client Group": "Nhóm Thiết Bị",
+    "Video Clients": "Máy Tra giá",
+    "Video Client Group": "Nhóm Máy Tra giá",
 
     "Press video name": "Nhập tên video",
     "Press video url": "Nhập url video",
@@ -19,9 +19,9 @@
     "Press video expiredDate": "Nhập thời hạn video",
     "Press video priority": "Nhập mức độ ưu tiên",
     "Press video scale": "Nhập tham số scale",
-    "Press client name": "Nhập tên thiết bị",
-    "Press client group name": "Nhập tên nhóm thiết bị",
+    "Press client name": "Nhập tên máy",
+    "Press client group name": "Nhập tên nhóm máy",
 
-    "Choose client": "Chọn thiết bị",
-    "Choose group client": "Chọn nhóm thiết bị"
+    "Choose client": "Chọn máy tra giá",
+    "Choose group client": "Chọn nhóm máy tra giá"
 }
