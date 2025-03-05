@@ -3,6 +3,7 @@
     "Role Management": "Quản lý Thông Tin Role",
     "Role Infomation": "Thông Tin Role",
     "Role Name": "Tên Role",
+    "Role Code": "Mã Role",
     "Role isShowFhubTv": "Quản lý Tv Quảng Cáo",
     "Role isFhubTvEditer": "Điều Chỉnh Tv Quảng Cáo",
 
@@ -11,5 +12,6 @@
     "Role isClientEditer": "Điều Chỉnh Máy Tra Giá",
     "Role isVideoEditer": "Điều Chỉnh Video",
     "Press role name": "Nhập tên role",
+    "Press role code": "Nhập mã role",
     "Choose role": "Chọn Role"
 }

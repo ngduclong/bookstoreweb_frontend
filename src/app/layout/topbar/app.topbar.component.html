@@ -23,7 +23,7 @@
             <span class="username">{{layoutService.profile?.email}}</span>
         </div>
 
-        <button class="p-link layout-topbar-button" (click)="showChangePassword()">
+        <button *ngIf="!layoutService.isLoginSSO" class="p-link layout-topbar-button" (click)="showChangePassword()">
             <i class="pi pi-lock"></i>
             <span>{{btnChangePassword.label}}</span>
         </button>

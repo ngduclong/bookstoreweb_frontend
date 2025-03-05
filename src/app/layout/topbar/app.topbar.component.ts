@@ -73,10 +73,12 @@ export class AppTopBarComponent {
     }
 
     async logout() {
-        let msg = await this.authService.logout();
-        if (!msg) {
-            this.router.navigate(['login']);
-        }
+        window.location.href = '/api/sso/logout';
+
+        // let msg = await this.authService.logout();
+        // if (!msg) {
+        //     this.router.navigate(['login']);
+        // }
     }
 
     async setTopTitle(data: string) {

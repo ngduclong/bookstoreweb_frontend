@@ -79,10 +79,10 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Tv Quảng Cáo', icon: 'pi pi-fw ' + this.layoutService.icons['FhubTv'], routerLink: ['/admins/fhubtv'] },
                         ]
                     },
-                    { label: 'Trung Tâm', icon: 'pi pi-fw ' + this.layoutService.icons['Center'], routerLink: ['/admins/center'] },
+                    // { label: 'Trung Tâm', icon: 'pi pi-fw ' + this.layoutService.icons['Center'], routerLink: ['/admins/center'] },
                     { label: 'Nhà Sách', icon: 'pi pi-fw ' + this.layoutService.icons['Bookstore'], routerLink: ['/admins/bookstore'] },
-                    { label: 'User', icon: 'pi pi-fw ' + this.layoutService.icons['User'], routerLink: ['/admins/user'] },
-                    { label: 'Role ', icon: 'pi pi-fw ' + this.layoutService.icons['Role'], routerLink: ['/admins/role'] },
+                    // { label: 'User', icon: 'pi pi-fw ' + this.layoutService.icons['User'], routerLink: ['/admins/user'] },
+                    // { label: 'Role ', icon: 'pi pi-fw ' + this.layoutService.icons['Role'], routerLink: ['/admins/role'] },
                     { label: 'Setting ', icon: 'pi pi-fw ' + this.layoutService.icons['Setting'], routerLink: ['/admins/setting'] },
                     { label: 'Log ', icon: 'pi pi-fw ' + this.layoutService.icons['Log'], routerLink: ['/admins/log'] },
                 ]

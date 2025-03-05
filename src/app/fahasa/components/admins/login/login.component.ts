@@ -6,7 +6,8 @@ import { LanguageService } from '@services/commons/language.service';
 import { UtilService } from '@commons/UtilService';
 import { CacheService } from '@commons/CacheService';
 import { InputModel, ButtonModel, CheckboxModel } from '@models/component';
-import { InputFType } from '@models/enum';
+import { InputFType, LanguageType } from '@models/enum';
+
 
 /**
  * @author lamhung
@@ -36,11 +37,13 @@ import { InputFType } from '@models/enum';
 })
 export class LoginComponent implements OnInit {
 
-    data: any;
+    title: string = '';
     txtUsername: InputModel = {};
     txtPassword: InputModel = {};
     btnLogin: ButtonModel = {};
+    btnLoginSSO: ButtonModel = {};
     ckRemember: CheckboxModel = {};
+    errorMsg: String = '';
 
     constructor(
         public layoutService: LayoutService,
@@ -54,8 +57,37 @@ export class LoginComponent implements OnInit {
     }
 
     async ngOnInit() {
+        let auth = await this.cacheService.getCookie('auth');
+        if (auth) {
+            switch (auth) {
+                case 'failed':
+                    this.errorMsg = await this.languageService.translateType(LanguageType.error, "Login fail, please login try again");
+                    break;
+                case 'not_permission':
+                    this.errorMsg = await this.languageService.translateType(LanguageType.error, "Your SSO account isn't permission access");
+                    break;
+                case 'locked':
+                    this.errorMsg = await this.languageService.translateType(LanguageType.error, "Account has been locked");
+                    break;
+            }
+            if (this.errorMsg)
+                this.layoutService.addMessege({
+                    severity: 'error',
+                    summary: await this.languageService.translate("Notification"),
+                    detail: this.errorMsg
+                });
+
+            this.cacheService.removeCookie('auth');
+            return;
+        }
+
+        if (await this.cacheService.getCookie('connect.sid')) {
+            this.authService.getProfile();
+            return;
+        }
+
         if (await this.authService.isLoggedIn()) {
-            this.router.navigate([`/admins/`]);
+            await this.authService.removeUser();
             return;
         }
     }
@@ -91,13 +123,21 @@ export class LoginComponent implements OnInit {
             disabled: false,
             loading: false
         };
+        this.btnLoginSSO = {
+            label: 'SSO FAHASA',
+            disabled: false,
+            loading: false
+        };
         this.ckRemember = {
             id: 'ckRemember',
             label: await this.languageService.translate('Remember me'),
             value: true,
             type: InputFType.boolean
         }
+        this.title = (await this.languageService.translate('Login')) + ' Fahasa';
         this.isInvalid(false);
+
+
     }
     // ---------------------------------------------------------
 
@@ -131,6 +171,10 @@ export class LoginComponent implements OnInit {
         if (await this.authService.isLoggedIn()) {
             this.router.navigate(['admins']);
         }
+    }
+
+    async loginSSO() {
+        window.location.href = '/api/sso/login';
     }
 
     onEnterPress() {

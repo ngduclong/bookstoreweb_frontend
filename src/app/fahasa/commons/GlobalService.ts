@@ -109,6 +109,7 @@ export class LayoutService {
     };
     isLoading: boolean = false;
     isShowSkeleton: boolean = false;
+    isLoginSSO = environment.isLoginSSO ? true : false;
     faviconUrl = environment.isFabico ? environment.baseHref + 'assets/layout/images/fabico/favicon.ico' : environment.baseHref + 'assets/layout/images/fahasa/favicon.ico';
     logoUrl = environment.isFabico ? environment.baseHref + 'assets/layout/images/fabico/logo.png' : environment.baseHref + 'assets/layout/images/fahasa/logo.png';
 

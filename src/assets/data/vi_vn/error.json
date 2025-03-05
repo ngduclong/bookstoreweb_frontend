@@ -23,6 +23,8 @@
     "Client not exist": "Máy không tồn tại",
     "Client code already exist": "Mã máy đã tồn tại",
     "Email or Password incorrect": "Email hoặc Mật khẩu không đúng",
+    "Your SSO account isn't permission access": "Tài khoản SSO của bạn không có quyền truy cập",
+    "Login fail, please login try again": "Đăng nhập thất bại, vui lòng thử đăng nhập lại",
     "Account has been locked": "Tài khoản đã bị khóa",
     "Password invalid": "Mật khẩu không hợp lệ",
     "The password needs to be at least 6 characters long.": "Password phải có 6 ký tự trở lên"

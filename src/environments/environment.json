@@ -1,6 +1,7 @@
 {
   "production": true,
   "isFabico": false,
+  "isLoginSSO": true,
   "cacheVersion": "1.0",
   "cookieExpiredDays": 30,
   "apiUrl": "/api",

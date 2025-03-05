@@ -146,7 +146,7 @@ export class UserComponent implements OnInit {
                 minlength: store.PASSWORD_MIN_LENGTH,
                 maxlength: store.MAX_STRING_LENGTH,
                 type: InputFType.password,
-                visable: true,
+                visable: !this.layoutService.isLoginSSO,
                 severity: 'info',
                 tableHeaderStyle: 'min-width: 9rem;',
                 tableBodyStyle: 'text-align: center;',
@@ -459,22 +459,19 @@ export class UserComponent implements OnInit {
     async isInvalid(isHaveErrorMsg = true): Promise<boolean> {
         let rs = true;
 
-        if (!await this.utilService.validateInput(this.inputItems['email'])) {
+        if (!await this.utilService.validateInput(this.inputItems['email']))
             rs = false;
-        }
 
-        if (!await this.utilService.validateInput(this.inputItems['name'])) {
+        if (!await this.utilService.validateInput(this.inputItems['name']))
             rs = false;
-        }
 
-        if (!await this.utilService.validateInput(this.inputItems['password'], true, true)) {
-            rs = false;
-        }
+        if (!this.layoutService.isLoginSSO)
+            if (!await this.utilService.validateInput(this.inputItems['password'], true, true))
+                rs = false;
 
         this.inputItems['roles'].value = this.inputItems['roles'].target;
-        if (!await this.utilService.validateInput(this.inputItems['roles'])) {
+        if (!await this.utilService.validateInput(this.inputItems['roles']))
             rs = false;
-        }
 
         return rs;
     }
@@ -485,9 +482,8 @@ export class UserComponent implements OnInit {
 
         await this.reset();
 
-        if (showDialog) {
-            await this.showDialog();
-        }
+        if (showDialog) await this.showDialog();
+
     }
 
     async edit(item: model) {
@@ -519,9 +515,7 @@ export class UserComponent implements OnInit {
     async save() {
         await this.reset(false);
 
-        if (!await this.isInvalid()) {
-            return;
-        }
+        if (!await this.isInvalid()) return;
 
         this.inputItemsArray.forEach((data) => {
             this.item[data.id as keyof model] = data.value as any;

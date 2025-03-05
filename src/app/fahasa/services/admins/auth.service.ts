@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { take } from 'rxjs/operators';
+import { Router } from '@angular/router';
 import { RequestService } from '../requests/request.service'
 
 import { CacheService } from '@commons/CacheService';
@@ -18,6 +19,7 @@ import { LayoutService, store } from '@commons/GlobalService';
 export class AuthService {
 
   constructor(
+    private router: Router,
     private requestService: RequestService,
     private cacheService: CacheService,
     private utilService: UtilService,
@@ -153,6 +155,31 @@ export class AuthService {
     return (item?.isShowFhubTv ?? false) && (item?.isFhubTvEditer ?? false);
 
     return false;
+  }
+
+  async getProfile() {
+    this.layoutService.showLoading();
+    let rs;
+
+    try {
+      return await this.requestService.patch(`profile/me`, {}).pipe(take(1)).toPromise().then(async res => {
+        this.layoutService.hideLoading();
+
+        if (res.success) {
+          await this.setUser(res.result);
+          this.router.navigate([`/admins/`]);
+          return;
+        }
+
+        return res.message;
+      });
+
+    } catch (ex) {
+      rs = await this.utilService.getErrorMessageResponse(ex);
+    }
+
+    this.layoutService.hideLoading();
+    return rs;
   }
 
   async changePassword(item: PasswordModel) {

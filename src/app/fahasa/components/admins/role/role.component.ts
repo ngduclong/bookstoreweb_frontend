@@ -122,6 +122,25 @@ export class RoleComponent implements OnInit {
                 tableDisabled: true,
                 tableVisable: true,
             },
+            "code": {
+                id: 'code' as keyof model,
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} Code`),
+                placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} code`),
+                required: true,
+                error: '',
+                value: undefined,
+                defaultValue: '',
+                min: store.MIN,
+                max: store.MAX,
+                maxlength: store.MAX_STRING_LENGTH,
+                type: InputFType.bscode,
+                visable: true,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 11rem;',
+                tableBodyStyle: '',
+                tableDisabled: false,
+                tableVisable: true,
+            },
             "centers": {
                 id: 'centers' as keyof model,
                 label: await this.languageService.translateType(LanguageType.center, "Center"),
@@ -665,6 +684,9 @@ export class RoleComponent implements OnInit {
         let rs = true;
 
         if (!await this.utilService.validateInput(this.inputItems['name'])) {
+            rs = false;
+        }
+        if (!await this.utilService.validateInput(this.inputItems['code'])) {
             rs = false;
         }
 
