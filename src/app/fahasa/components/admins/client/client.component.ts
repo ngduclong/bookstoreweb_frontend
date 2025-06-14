@@ -294,7 +294,7 @@ export class ClientComponent implements OnInit, OnDestroy {
                 type: InputFType.textareaJson,
                 visable: false,
                 severity: 'info',
-                tableHeaderStyle: 'min-width: 9rem;',
+                tableHeaderStyle: 'min-width: 15rem;',
                 tableBodyStyle: 'text-align: center;',
                 tableDisabled: false,
                 tableVisable: true,

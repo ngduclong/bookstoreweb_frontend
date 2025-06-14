@@ -288,7 +288,7 @@ export class VideoComponent implements OnInit {
                 visable: true,
                 icon: `pi ${this.layoutService.icons[this.modelClientGroupStr]}`,
                 severity: 'warning',
-                tableHeaderStyle: 'min-width: 11rem;',
+                tableHeaderStyle: 'min-width: 13rem;',
                 tableBodyStyle: '',
                 tableDisabled: false,
                 tableVisable: true,
