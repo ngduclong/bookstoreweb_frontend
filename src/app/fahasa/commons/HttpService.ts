@@ -30,7 +30,7 @@ export class HttpService {
 
 		return this.httpClient.get<any>(url, options).pipe(
 			retry(3),
-			timeout({ first: 5000 }),
+			timeout({ first: 10000 }),
 			tap(res => {
 				return res;
 			})
@@ -51,7 +51,7 @@ export class HttpService {
 	}): Observable<T> {
 
 		return this.httpClient.put<T>(url, body, options).pipe(
-			timeout({ first: 5000 }),
+			timeout({ first: 10000 }),
 			map(res => {
 				return res;
 			})
@@ -72,7 +72,7 @@ export class HttpService {
 	}): Observable<T> {
 
 		return this.httpClient.post<T>(url, body, options).pipe(
-			timeout({ first: 5000 }),
+			timeout({ first: 10000 }),
 			map(res => {
 				return res;
 			})
@@ -90,7 +90,7 @@ export class HttpService {
 
 		if (typeof body['file'] == 'undefined') {
 			return this.httpClient.patch<T>(url, body, options).pipe(
-				timeout({ first: 5000 }),
+				timeout({ first: 10000 }),
 				map(res => {
 					return res;
 				})
@@ -109,7 +109,7 @@ export class HttpService {
 		}
 
 		return this.httpClient.patch<T>(url, formData).pipe(
-			timeout({ first: 5000 }),
+			timeout({ first: 10000 }),
 			map(res => {
 				return res;
 			})
@@ -130,7 +130,7 @@ export class HttpService {
 	}): Observable<T> {
 
 		return this.httpClient.delete<T>(url, options).pipe(
-			timeout({ first: 5000 }),
+			timeout({ first: 10000 }),
 			map(res => {
 				return res;
 			})
