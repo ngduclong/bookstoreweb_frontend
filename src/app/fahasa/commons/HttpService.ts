@@ -109,7 +109,7 @@ export class HttpService {
 		}
 
 		return this.httpClient.patch<T>(url, formData).pipe(
-			timeout({ first: 10000 }),
+			timeout({ first: 30000 }),
 			map(res => {
 				return res;
 			})
