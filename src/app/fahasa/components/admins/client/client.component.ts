@@ -188,7 +188,7 @@ export class ClientComponent implements OnInit, OnDestroy {
                 id: 'serial' as keyof model,
                 label: await this.languageService.translateType(this.modelType, `${this.modelStr} Serial`),
                 placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} serial`),
-                required: false,
+                required: true,
                 error: '',
                 value: undefined,
                 defaultValue: '',

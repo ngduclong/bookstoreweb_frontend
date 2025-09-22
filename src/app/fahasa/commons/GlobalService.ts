@@ -53,10 +53,11 @@ export const store = {
 
     MAX_FILE_VIDEO_SIZE: 1000000000,
     MAX_ROW_DEFAULT: 10,
-    ALLOWP_REFIX_URLS: ['https://fhub-media.hn.ss.bfcplatform.vn'],
+    ALLOWP_REFIX_URLS: ['https://fhub-media.hn.ss.bfcplatform.vn', 'https://35115.oss.swiftserve.com'],
 
     TYPES: [
         { name: 'String', code: 'String', filter: 'String', accept: '' },
+        { name: 'TimeRange', code: 'TimeRange', filter: 'TimeRange', accept: '' },
         { name: 'Version', code: 'Version', filter: 'Version', accept: '' },
         { name: 'File', code: 'File', filter: 'File', accept: '.zip,.apk' },
     ],

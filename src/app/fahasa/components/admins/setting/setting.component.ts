@@ -474,6 +474,28 @@ export class SettingComponent implements OnInit {
                     this.inputItems['settingValue'].error = await this.languageService.translate("%0% invalid", ['Version']) + ' (' + await this.languageService.translate("%0% or %1%", ['x.x', 'x.x.x']) + ')';
                     rs = false;
                 }
+            } else if (rs && this.inputItems['valueType'].value == 'TimeRange') {
+                if (this.utilService.validateTimeRange(this.inputItems['settingValue'].value)) {
+                    const range = this.inputItems['settingValue'].value.split('-');
+                    const startTime = range[0].split(':');
+                    const endTime = range[1].split(':');
+
+                    const startHour = parseInt(startTime[0], 10);
+                    const startMinute = parseInt(startTime[1], 10);
+                    const endHour = parseInt(endTime[0], 10);
+                    const endMinute = parseInt(endTime[1], 10);
+
+                    const start = startHour * 60 + startMinute;
+                    const end = endHour * 60 + endMinute;
+
+                    if (start >= end) {
+                        this.inputItems['settingValue'].error = await this.languageService.translate("End time must be greater than start time");
+                        rs = false;
+                    }
+                } else {
+                    this.inputItems['settingValue'].error = await this.languageService.translate("%0% invalid", ['Time']) + ' (hh:mm-hh:mm)';
+                    rs = false;
+                }
             }
         }
 

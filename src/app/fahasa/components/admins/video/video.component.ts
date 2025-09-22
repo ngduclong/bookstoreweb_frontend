@@ -304,7 +304,7 @@ export class VideoComponent implements OnInit {
                 value: undefined,
                 defaultValue: [],
                 type: InputFType.pickList,
-                visable: true,
+                visable: false,
                 icon: `pi ${this.layoutService.icons[this.modelClientStr]}`,
                 severity: 'warning',
                 tableHeaderStyle: 'min-width: 11rem;',

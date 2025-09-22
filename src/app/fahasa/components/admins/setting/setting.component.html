@@ -70,7 +70,7 @@
                                     </ng-container>
 
                                     <ng-container *ngSwitchCase="'text'">
-                                        <ng-container *ngIf="item['valueType'] != 'String'; else elseTemplate">
+                                        <ng-container *ngIf="item['valueType'] == 'File'; else elseTemplate">
                                             <a *ngIf="item[inputItem.id || '']" href="{{item[inputItem.id || '']}}"
                                                 target="_blank">
                                                 <p-tag severity="secondary"

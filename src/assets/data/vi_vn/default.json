@@ -25,6 +25,7 @@
     "file size upload is maximum %0%": "size file upload chỉ được tối đa %0%",
     "This field must not be blank": "Không được để trống",
     "Can't connect to server, please try again.": "Không thể kết nối đến máy chủ, vui lòng thử lại.",
+    "End time must be greater than start time": "Thời gian kết thúc phải lớn hơn thời gian bắt đầu.",
     "Change Password": "Đổi Mật Khẩu",
     "Current Password": "Mật Khẩu Hiện Tại",
     "New Password": "Mật khẩu mới",

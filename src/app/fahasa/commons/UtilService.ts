@@ -73,30 +73,23 @@ export class UtilService {
   }
   validatePhone(data: string = ''): boolean {
     var filter = /^(0[1-9]|84[1-9])\d{8,9}$/;
-
-    if (filter.test(data)) {
-      return true;
-    } else {
-      return false;
-    }
+    return filter.test(data);
   }
   validateEmail(data: string = ''): boolean {
     var filter = /^([\w-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([\w-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$/;
-
-    if (filter.test(data)) {
-      return true;
-    } else {
-      return false;
-    }
+    return filter.test(data);
+  }
+  validateTime(data: string = ''): boolean {
+    var filter = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+    return filter.test(data);
+  }
+  validateTimeRange(data: string = ''): boolean {
+    var filter = /^(?:[01]\d|2[0-3]):[0-5]\d-(?:[01]\d|2[0-3]):[0-5]\d$/;
+    return filter.test(data);
   }
   validateVersion(data: string = ''): boolean {
     var filter = /^([0-9]{1,2}\.[0-9]{1,2})(\.[0-9]{1,2})?$/;
-
-    if (filter.test(data)) {
-      return true;
-    } else {
-      return false;
-    }
+    return filter.test(data);
   }
   async validateInput(item: InputModel, isSetErrorMsg = true, isCheckFormat = false): Promise<boolean> {
     item.value = this.parseInput(item.value, item.type || InputFType.text) as any;
