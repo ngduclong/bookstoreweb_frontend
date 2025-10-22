@@ -20,11 +20,14 @@
                                 class="mr-2" (onClick)="deleteSelected()"
                                 [disabled]="!selectedItems || !selectedItems.length" />
                             <p-button *ngIf="isEditer" severity="info" label="{{btnCheckUpdate.label}}"
-                                icon="pi pi-download" (click)="setActionSelected(btnCheckUpdate.value || '')"
-                                class="mr-2" [disabled]="!selectedItems || !selectedItems.length" />
-                            <p-button *ngIf="isEditer" severity="help" label="{{btnRestart.label}}" icon="pi pi-refresh"
-                                (click)="setActionSelected(btnRestart.value || '')"
+                                icon="pi pi-download" (click)="setAction(btnCheckUpdate.value || '')" class="mr-2"
                                 [disabled]="!selectedItems || !selectedItems.length" />
+
+                            <p-menu #menu [model]="restartMenuItems[0]" appendTo="body" [popup]="true" />
+                            <p-button *ngIf="isEditer" severity="help" label="{{btnRestart.label}}" icon="pi pi-refresh"
+                                (click)="openRestartMenu(menu, $event)"
+                                [disabled]="!selectedItems || !selectedItems.length" />
+
                         </div>
 
                         <p-inputGroup class="flex align-items-center w-full sm:w-20rem">
@@ -106,10 +109,12 @@
                                     [rounded]="true" [outlined]="true" (click)="delete(item)" />
                                 <p-button *ngIf="isEditer" class="mr-2" icon="pi pi-download" severity="info"
                                     [rounded]="true" [outlined]="true"
-                                    (click)="setAction(item, btnCheckUpdate.value || '')" />
+                                    (click)="setAction(btnCheckUpdate.value || '', item)" />
+
+                                <p-menu #menu [model]="restartMenuItems[item.id]" appendTo="body" [popup]="true" />
                                 <p-button *ngIf="isEditer" class="mr-2" icon="pi pi-refresh" severity="help"
-                                    [rounded]="true" [outlined]="true"
-                                    (click)="setAction(item, btnRestart.value || '')" />
+                                    [rounded]="true" [outlined]="true" (click)="openRestartMenu(menu, $event, item)" />
+
                             </div>
                         </td>
                     </tr>

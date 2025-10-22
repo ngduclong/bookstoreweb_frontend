@@ -53,6 +53,7 @@ export interface ButtonModel {
     disabled?: boolean | false;
     severity?: String | '';
     visable?: boolean;
+    menuItems?: any;
 }
 
 export interface CheckboxModel {

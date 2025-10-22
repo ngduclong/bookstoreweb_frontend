@@ -12,6 +12,7 @@ export interface FhubTvModel {
     keyword?: string;
     description?: string;
     isOnline?: boolean;
+    uptime?: string;
     enabled?: boolean;
     created?: Date;
     updated?: Date;

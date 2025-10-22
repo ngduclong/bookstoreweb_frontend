@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LayoutService, store } from '@commons/GlobalService';
 import { ActivatedRoute } from '@angular/router';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService, MenuItem } from 'primeng/api';
 import { LanguageService } from '@services/commons/language.service';
 import { UtilService } from '@commons/UtilService';
 import { CacheService } from '@commons/CacheService';
@@ -67,6 +67,8 @@ export class FhubTvComponent implements OnInit {
     btnRestart: ButtonModel = {};
     btnSave: ButtonModel = {};
     btnCancel: ButtonModel = {};
+
+    restartMenuItems: any = {};
 
     dialog: DialogModel = { display: false, content: '', link: '', link_label: '', link_title: '' };
     btnDialogConfirm: ButtonModel = {};
@@ -305,6 +307,23 @@ export class FhubTvComponent implements OnInit {
                 tableDisabled: false,
                 tableVisable: true,
             },
+            "uptime": {
+                id: 'uptime' as keyof model,
+                label: 'Uptime',
+                required: false,
+                error: '',
+                value: undefined,
+                defaultValue: false,
+                min: store.MIN,
+                max: store.MAX,
+                type: InputFType.uptime,
+                visable: false,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 8rem;',
+                tableBodyStyle: 'text-align: center;',
+                tableDisabled: false,
+                tableVisable: false,
+            },
             "enabled": {
                 id: 'enabled' as keyof model,
                 label: await this.languageService.translate("Active"),
@@ -482,9 +501,18 @@ export class FhubTvComponent implements OnInit {
 
         this.btnRestart = {
             label: await this.languageService.translate('Restart'),
-            value: 'restart',
             disabled: true,
-            severity: severityButtonType.Danger.toString()
+            severity: severityButtonType.Danger.toString(),
+            menuItems: {
+                Device: {
+                    label: await this.languageService.translate('Restart Device'),
+                    value: 'restart',
+                },
+                App: {
+                    label: await this.languageService.translate('Restart App'),
+                    value: 'restartFhubTv',
+                }
+            }
         };
 
         this.btnSearch = {
@@ -511,6 +539,34 @@ export class FhubTvComponent implements OnInit {
         this.emptymessage = await this.languageService.translate('No data available');
         this.noResultsFound = await this.languageService.translate('No results found');
     }
+
+    openRestartMenu(menu: any, event: Event, item: any | null = null) {
+        if (!item)
+            this.restartMenuItems[0] = this.buildMenu(menu, null);
+        else if (!this.restartMenuItems[item.id])
+            this.restartMenuItems[item.id] = this.buildMenu(menu, item);
+
+        menu.toggle(event);
+    }
+
+    buildMenu(menu: any, item: any): MenuItem[] {
+        return [
+            {
+                label: this.btnRestart.menuItems.Device.label || 'Restart Device',
+                command: () => {
+                    this.setAction(this.btnRestart.menuItems.Device.value || '', item);
+                    menu.hide();
+                }
+            },
+            {
+                label: this.btnRestart.menuItems.App.label || 'Restart App',
+                command: () => {
+                    this.setAction(this.btnRestart.menuItems.App.value || '', item);
+                    menu.hide();
+                }
+            }
+        ];
+    }
     // ---------------------------------------------------------
 
     // ------------------ Event Method -------------------------
@@ -524,6 +580,9 @@ export class FhubTvComponent implements OnInit {
     async onSortChange(event: any) {
         if (event.field == 'center')
             event.field = 'bookstore.center';
+
+        if (event.field == 'uptime')
+            event.field = 'uptimeMins';
 
         event.field = this.utilService.parseSortField(event.field);
 
@@ -822,7 +881,7 @@ export class FhubTvComponent implements OnInit {
         });
     }
 
-    async setAction(item: model, action: string) {
+    async setAction(action: string, item: model | null = null) {
         let body = '';
         let header = '';
         let msgAlert = '';
@@ -832,11 +891,18 @@ export class FhubTvComponent implements OnInit {
                 header = await this.languageService.translate('Check update Confirmation');
                 msgAlert = await this.languageService.translate('Request check update completed');
                 break;
-            case this.btnRestart.value:
-                body = await this.languageService.translate('Are you sure you want to restart the selected records?');
-                header = await this.languageService.translate('Restart Confirmation');
-                msgAlert = await this.languageService.translate('Request restart completed');
+            case this.btnRestart.menuItems.Device.value:
+                body = await this.languageService.translate('Are you sure you want to restart Device the selected records?');
+                header = await this.languageService.translate('Restart Device Confirmation');
+                msgAlert = await this.languageService.translate('Request restart Device completed');
                 break;
+            case this.btnRestart.menuItems.App.value:
+                body = await this.languageService.translate('Are you sure you want to restart App the selected records?');
+                header = await this.languageService.translate('Restart App Confirmation');
+                msgAlert = await this.languageService.translate('Request restart App completed');
+                break;
+            default:
+                return;
         }
 
         this.confirmationService.confirm({
@@ -849,7 +915,7 @@ export class FhubTvComponent implements OnInit {
             rejectIcon: "none",
 
             accept: async () => {
-                let msg = await this.service.checkUpdate([item], this.centerCode, action);
+                let msg = await this.service.checkUpdate(item ? [item] : (this.selectedItems || []), this.centerCode, action);
 
                 if (msg) {
                     this.layoutService.showErrorMessage(msg);
@@ -861,47 +927,6 @@ export class FhubTvComponent implements OnInit {
             }
         });
     }
-
-    async setActionSelected(action: string) {
-        let body = '';
-        let header = '';
-        let msgAlert = '';
-        switch (action) {
-            case this.btnCheckUpdate.value:
-                body = await this.languageService.translate('Are you sure you want to check update the selected records?');
-                header = await this.languageService.translate('Check update Confirmation');
-                msgAlert = await this.languageService.translate('Request check update completed');
-                break;
-            case this.btnRestart.value:
-                body = await this.languageService.translate('Are you sure you want to restart the selected records?');
-                header = await this.languageService.translate('Restart Confirmation');
-                msgAlert = await this.languageService.translate('Request restart completed');
-                break;
-        }
-
-        this.confirmationService.confirm({
-            message: body,
-            header: header,
-            icon: 'pi pi-info-circle',
-            rejectButtonStyleClass: "p-button-text p-button-text",
-            acceptButtonStyleClass: "p-button-danger p-button-text",
-            acceptIcon: "none",
-            rejectIcon: "none",
-
-            accept: async () => {
-                let msg = await this.service.checkUpdate(this.selectedItems || [], this.centerCode, action);
-
-                if (msg) {
-                    this.layoutService.showErrorMessage(msg);
-                    return;
-                }
-
-                this.selectedItems = null;
-                this.layoutService.showMessege(msgAlert);
-            }
-        });
-    }
-
 
     async reset(isResetValue = true) {
         Object.entries(this.inputItems).forEach(([key, value]) => {
