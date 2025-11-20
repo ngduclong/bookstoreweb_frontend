@@ -23,6 +23,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { MenuModule } from 'primeng/menu';
+import { ScrollerModule } from 'primeng/scroller';
 
 import { FhubTvComponent } from './fhubtv.component';
 import { Permission } from '@commons/AuthGuard';
@@ -54,6 +55,7 @@ import { Permission } from '@commons/AuthGuard';
         InputTextareaModule,
         MultiSelectModule,
         MenuModule,
+        ScrollerModule,
         RouterModule.forChild([{ path: '', canActivate: [Permission], component: FhubTvComponent }]),
     ],
     declarations: [FhubTvComponent]

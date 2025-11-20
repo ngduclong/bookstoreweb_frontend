@@ -522,6 +522,18 @@ p-table {
             }
         }
     }
+    
+    .small-list {
+        .p-listbox .p-listbox-list {
+            .p-listbox-item {
+                // font-size: $px10;
+                padding: 0.25rem 0.375rem;
+                span {
+                    text-align: left !important;
+                }
+            }
+        }
+    }
 }
 
 .virtual-keyboard {

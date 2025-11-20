@@ -22,6 +22,7 @@ export enum InputFType {
     bscode = 'bscode',
     status = 'status',
     uptime = 'uptime',
+    scroller = 'scroller',
 }
 
 export enum ReloadType {

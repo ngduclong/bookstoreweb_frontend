@@ -92,6 +92,23 @@
                                         </div>
                                     </ng-container>
 
+                                    <ng-container *ngSwitchCase="'scroller'">
+                                        <div *ngIf="item[inputItem.id || '']?.length">
+                                            <p-scroller [items]="item[inputItem.id || '']"
+                                                [itemSize]="item[inputItem.id || ''] ? item[inputItem.id || ''].length : 0"
+                                                styleClass="border-1 surface-border"
+                                                [style]="{'width': '16rem', 'height': '8rem'}">
+                                                <ng-template pTemplate="item" let-item let-options="options">
+                                                    <div class="gap-1 pl-2 pr-2 pb-1"
+                                                        [ngClass]="{ 'surface-ground' : options.odd, 'mt-2': options.first, 'mb-2': options.last }">
+                                                        <div class="text-left white-space-nowrap">{{ item }}
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </p-scroller>
+                                        </div>
+                                    </ng-container>
+
                                     <ng-container *ngSwitchDefault>
                                         <p-tag *ngIf="item[inputItem.id || '']" [icon]="inputItem.icon"
                                             [severity]="utilService.getValidSeverity(inputItem.severity)"

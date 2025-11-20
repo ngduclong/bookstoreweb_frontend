@@ -301,7 +301,7 @@ export class ClientComponent implements OnInit, OnDestroy {
             },
             "isOnline": {
                 id: 'isOnline' as keyof model,
-                label: await this.languageService.translateType(this.modelType, "Online"),
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} Status`),
                 required: false,
                 error: '',
                 value: undefined,
@@ -311,7 +311,7 @@ export class ClientComponent implements OnInit, OnDestroy {
                 type: InputFType.network,
                 visable: false,
                 severity: 'info',
-                tableHeaderStyle: 'min-width: 8rem;',
+                tableHeaderStyle: 'min-width: 10rem;',
                 tableBodyStyle: 'text-align: center;',
                 tableDisabled: false,
                 tableVisable: true,
