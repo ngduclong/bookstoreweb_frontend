@@ -67,6 +67,7 @@ export class SettingComponent implements OnInit {
     canDelete = false;
     suggestions: AutoCompleteModel[] = [];
     suggestionFilters: AutoCompleteModel[] = [];
+    isMobile: boolean = this.layoutService.isMobile();
 
     constructor(
         public layoutService: LayoutService,

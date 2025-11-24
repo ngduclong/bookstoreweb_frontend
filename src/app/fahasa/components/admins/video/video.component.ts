@@ -93,6 +93,7 @@ export class VideoComponent implements OnInit {
 
     urls: AutoCompleteModel[] = [];
     urlFilters: AutoCompleteModel[] = [];
+    isMobile: boolean = this.layoutService.isMobile();
 
     constructor(
         public layoutService: LayoutService,

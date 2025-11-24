@@ -62,6 +62,7 @@ export class LogComponent implements OnInit {
 
     suggestions: AutoCompleteModel[] = [];
     suggestionFilters: AutoCompleteModel[] = [];
+    isMobile: boolean = this.layoutService.isMobile();
 
     constructor(
         public layoutService: LayoutService,
@@ -163,7 +164,7 @@ export class LogComponent implements OnInit {
                 type: InputFType.textarea,
                 visable: true,
                 severity: 'info',
-                tableHeaderStyle: 'min-width: 9rem;',
+                tableHeaderStyle: 'min-width: 11rem;',
                 tableBodyStyle: '',
                 tableDisabled: false,
                 tableVisable: true,

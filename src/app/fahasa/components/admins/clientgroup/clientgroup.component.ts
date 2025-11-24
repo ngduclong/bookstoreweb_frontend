@@ -87,6 +87,7 @@ export class ClientGroupComponent implements OnInit {
     isEditer = false;
     suggestions: AutoCompleteModel[] = [];
     suggestionFilters: AutoCompleteModel[] = [];
+    isMobile: boolean = this.layoutService.isMobile();
 
     items2: any[] = [];
 
@@ -212,7 +213,7 @@ export class ClientGroupComponent implements OnInit {
                 visable: true,
                 icon: `pi ${this.layoutService.icons[this.modelClientStr]}`,
                 severity: 'warning',
-                tableHeaderStyle: 'min-width: 13rem;',
+                tableHeaderStyle: 'min-width: 16rem;',
                 tableBodyStyle: '',
                 tableDisabled: false,
                 tableVisable: true,

@@ -91,6 +91,7 @@ export class FhubTvComponent implements OnInit {
     isEditer = false;
     suggestions: AutoCompleteModel[] = [];
     suggestionFilters: AutoCompleteModel[] = [];
+    isMobile: boolean = this.layoutService.isMobile();
 
     constructor(
         public layoutService: LayoutService,

@@ -13,9 +13,9 @@
                 sortField="created" [sortOrder]="-1" [scrollable]="true" scrollHeight="flex">
                 <ng-template pTemplate="caption">
                     <div class="flex flex-column justify-content-between gap-2 sm:flex-row">
-                        <div class="flex align-items-center">
+                        <div class="flex align-items-center flex-wrap gap-2">
                             <p-button *ngIf="canDelete" severity="success" label="{{btnAdd.label}}" icon="pi pi-plus"
-                                class="mr-2" (onClick)="new()" />
+                                (onClick)="new()" />
                             <p-button *ngIf="canDelete" severity="danger" label="{{btnDelete.label}}" icon="pi pi-trash"
                                 (onClick)="deleteSelected()" [disabled]="!selectedItems || !selectedItems.length" />
                         </div>
@@ -44,10 +44,17 @@
                             </th>
                         </ng-container>
 
-                        <th style="width:9rem; text-align:center;" pFrozenColumn alignFrozen="right">
+                        <th style="width:9rem; text-align:center;" *ngIf="isMobile; else FrozenHeader">
                             <p-multiSelect showHeader="true" dropdownIcon="pi pi-list-check" [options]="tableColumns"
                                 (onChange)="onChangeColumn($event)" [(ngModel)]="ColumnsSelected" />
                         </th>
+                        <ng-template #FrozenHeader>
+                            <th style="width:9rem; text-align:center;" pFrozenColumn alignFrozen="right">
+                                <p-multiSelect showHeader="true" dropdownIcon="pi pi-list-check"
+                                    [options]="tableColumns" (onChange)="onChangeColumn($event)"
+                                    [(ngModel)]="ColumnsSelected" />
+                            </th>
+                        </ng-template>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-item>
@@ -95,7 +102,7 @@
                             </td>
                         </ng-container>
 
-                        <td pFrozenColumn alignFrozen="right">
+                        <td *ngIf="isMobile; else FrozenBody">
                             <div class="flex justify-content-center">
                                 <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true"
                                     severity="success" (onClick)="edit(item)" />
@@ -103,6 +110,16 @@
                                     [outlined]="true" (onClick)="delete(item)" />
                             </div>
                         </td>
+                        <ng-template #FrozenBody>
+                            <td pFrozenColumn alignFrozen="right">
+                                <div class="flex justify-content-center">
+                                    <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true"
+                                        severity="success" (onClick)="edit(item)" />
+                                    <p-button *ngIf="canDelete" icon="pi pi-trash" severity="danger" [rounded]="true"
+                                        [outlined]="true" (onClick)="delete(item)" />
+                                </div>
+                            </td>
+                        </ng-template>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
