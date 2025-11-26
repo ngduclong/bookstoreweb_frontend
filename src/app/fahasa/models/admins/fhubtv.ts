@@ -14,7 +14,7 @@ export interface FhubTvModel {
     isOnline?: boolean;
     uptime?: string;
     videoFiles?: string[];
-    videoSize?: string;
+    videoSize?: number;
     enabled?: boolean;
     created?: Date;
     updated?: Date;
