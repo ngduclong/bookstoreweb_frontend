@@ -291,6 +291,24 @@ export class FhubTvComponent implements OnInit {
                 tableDisabled: false,
                 tableVisable: false,
             },
+            "isAutoShutdown": {
+                id: 'isAutoShutdown' as keyof model,
+                label: await this.languageService.translateType(this.modelType, `${this.modelStr} isAutoShutdown`),
+                placeholder: await this.languageService.translateType(this.modelType, `Press ${this.modelStr.toLowerCase()} isAutoShutdown`),
+                required: false,
+                error: '',
+                value: undefined,
+                defaultValue: '',
+                min: store.MIN,
+                max: store.MAX,
+                type: InputFType.boolean,
+                visable: true,
+                severity: 'info',
+                tableHeaderStyle: 'min-width: 12rem;',
+                tableBodyStyle: 'text-align: center;',
+                tableDisabled: false,
+                tableVisable: false,
+            },
             "isOnline": {
                 id: 'isOnline' as keyof model,
                 label: await this.languageService.translateType(this.modelType, `${this.modelStr} Status`),
@@ -485,6 +503,14 @@ export class FhubTvComponent implements OnInit {
             {
                 label: await this.languageService.translate('unLock Agent AppApp') + " (unLockAgentApp)",
                 value: 'unLockAgentApp'
+            },
+            {
+                label: await this.languageService.translate('Auto Shutdown') + " (AutoShutdown)",
+                value: 'AutoShutdown'
+            },
+            {
+                label: await this.languageService.translate('unAuto Shutdown') + " (unAutoShutdown)",
+                value: 'unAutoShutdown'
             }
         ];
 

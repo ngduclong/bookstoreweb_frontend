@@ -15,7 +15,7 @@ import { PaginationModel } from '@models/component';
 })
 export class FhubTvService {
   entity: string = 'app/fhubtv';
-  searchFields: string = 'status, displayOrientation, AutoAgentStatus, network, uptime, videoSize, videoFiles, bookstoreInfo.keywordShort, centerInfo.keywordShort, createdByInfo.keywordShort, updatedByInfo.keywordShort, keyword';
+  searchFields: string = 'status, displayOrientation, AutoAgentStatus, AutoShutdownStatus, network, uptime, videoSize, videoFiles, bookstoreInfo.keywordShort, centerInfo.keywordShort, createdByInfo.keywordShort, updatedByInfo.keywordShort, keyword';
 
   constructor(
     private utilService: UtilService,
